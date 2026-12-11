@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>다스코(주) 기술·공법심의 스마트 모니터링 대시보드</title>
+  <title>다스코(주) 공법심의·기술 모니터링 대시보드</title>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -20,7 +20,6 @@
               500: '#0066cc',
               600: '#004c99',
               700: '#003366',
-              900: '#0a192f',
             }
           }
         }
@@ -29,7 +28,7 @@
   </script>
   <style>
     body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .tab-active { background-color: #004c99; color: #ffffff; box-shadow: 0 4px 12px rgba(0, 76, 153, 0.25); }
+    .tab-active { background-color: #004c99; color: #ffffff; box-shadow: 0 4px 12px rgba(0, 76, 153, 0.22); }
     .tab-inactive { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
     .tab-inactive:hover { background-color: #eff6ff; color: #004c99; border-color: #bfdbfe; }
   </style>
@@ -38,253 +37,145 @@
 
   <!-- 상단 헤더 -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-dasco-600 flex items-center justify-center text-white font-extrabold text-lg tracking-tight shadow-sm">
+        <div class="w-9 h-9 rounded-lg bg-dasco-600 flex items-center justify-center text-white font-extrabold text-lg">
           D
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-bold text-lg text-dasco-700 tracking-tight">DASCO 다스코(주)</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-dasco-50 text-dasco-600 border border-dasco-100">방음·도로안전 R&D</span>
+            <span class="font-bold text-base sm:text-lg text-dasco-700">DASCO 다스코(주)</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의 포커스</span>
           </div>
-          <p class="text-xs text-slate-500">공법심의 · 신기술 · AI 특허 방향성 통합 모니터링</p>
+          <p class="text-xs text-slate-500 hidden sm:block">우리 공종 매칭 공법심의 · 신기술 · 특허 방향성</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-4">
-        <div class="hidden md:flex flex-col text-right">
-          <span class="text-xs font-medium text-slate-500">자동 스캔 주기: 매일 08:00 / 15:00</span>
-          <span id="last-updated" class="text-xs font-semibold text-dasco-600">최근 업데이트: 연동 대기 중</span>
+      <div class="flex items-center gap-3">
+        <div class="text-right">
+          <div class="text-[11px] text-slate-400">매일 08:00 / 15:00 자동 수집</div>
+          <div id="last-updated" class="text-xs font-semibold text-dasco-600">최근 업데이트: 확인 중</div>
         </div>
-        <button onclick="loadDashboardData()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-dasco-50 text-dasco-600 hover:bg-dasco-100 transition flex items-center gap-1.5">
-          <span>새로고침</span>
+        <button onclick="loadDashboardData()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-dasco-50 text-dasco-600 hover:bg-dasco-100 transition">
+          새로고침
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 메인 컨테이너 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- 핵심 요약 카드 4종 -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-        <p class="text-xs font-semibold text-slate-500">모니터링 대상 기관</p>
-        <div class="mt-2 flex items-baseline justify-between">
-          <span class="text-2xl font-extrabold text-slate-900">38개 기관</span>
-          <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">정상 가동</span>
+    <!-- 상단 핵심 요약 3카드 -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-dasco-100 shadow-sm">
+        <p class="text-xs font-semibold text-dasco-600">우리 공종 매칭 건수</p>
+        <div class="mt-1.5 flex items-baseline justify-between">
+          <span id="kpi-matched" class="text-2xl font-extrabold text-dasco-700">0건</span>
+          <span class="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">핵심 공종 선별</span>
         </div>
-        <p class="mt-1 text-xs text-slate-400">도로공·수공·LH·지자체·신기술</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-dasco-100 shadow-sm ring-1 ring-dasco-500/10">
-        <p class="text-xs font-semibold text-dasco-600">우리 공종 매칭 공고</p>
-        <div class="mt-2 flex items-baseline justify-between">
-          <span id="kpi-matched" class="text-2xl font-extrabold text-dasco-600">2건</span>
-          <span class="text-xs font-semibold text-dasco-600 bg-dasco-50 px-2 py-0.5 rounded-full">즉시 확인</span>
-        </div>
-        <p class="mt-1 text-xs text-slate-500">방음벽·방음터널·PC기초·방재</p>
+        <p class="mt-1 text-xs text-slate-500">방음벽·방음판·방음터널·지주·PC기초·개폐식·방재</p>
       </div>
 
       <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-        <p class="text-xs font-semibold text-slate-500">신규 특허·신기술 동향</p>
-        <div class="mt-2 flex items-baseline justify-between">
-          <span class="text-2xl font-extrabold text-slate-900">4건</span>
-          <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">KIPRIS·KAIA</span>
+        <p class="text-xs font-semibold text-slate-500">공법심의·공고 우선 분류</p>
+        <div class="mt-1.5 flex items-baseline justify-between">
+          <span id="kpi-review" class="text-2xl font-extrabold text-slate-900">0건</span>
+          <span class="text-xs font-medium text-dasco-600 bg-dasco-50 px-2 py-0.5 rounded-full">상단 우선 노출</span>
         </div>
-        <p class="mt-1 text-xs text-slate-400">개폐식 방음판 및 터널 방재</p>
+        <p class="mt-1 text-xs text-slate-400">공법·심의·선정·공고·고시·입찰 관련 건</p>
       </div>
 
       <div class="bg-gradient-to-br from-dasco-600 to-dasco-700 p-5 rounded-2xl text-white shadow-sm">
-        <p class="text-xs font-semibold text-blue-100">카카오톡 자동 알림</p>
-        <div class="mt-2 flex items-baseline justify-between">
+        <p class="text-xs font-semibold text-blue-100">자동 모니터링 스케줄</p>
+        <div class="mt-1.5 flex items-baseline justify-between">
           <span class="text-xl font-bold">08:00 · 15:00</span>
-          <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">예약됨</span>
+          <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">38개 기관</span>
         </div>
-        <p class="mt-1 text-xs text-blue-100">매칭 감지 시 즉시 톡 발송</p>
+        <p class="mt-1 text-xs text-blue-100">원문 링크로 해당 공고 바로 확인</p>
       </div>
     </section>
 
-    <!-- 주요 공종 키워드 배너 -->
-    <section class="bg-white px-5 py-3.5 rounded-xl border border-slate-200/80 flex flex-wrap items-center gap-2">
-      <span class="text-xs font-bold text-slate-700 mr-1">감시 중인 핵심 공종:</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">방음벽(방음판)</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">방음터널</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">방음터널 지주(골조)</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">방음시설</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">방음벽 PC기초</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">개폐식방음판</span>
-      <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-dasco-50 text-dasco-600">방음터널 방재</span>
-    </section>
-
-    <!-- 3개 페이지 탭 네비게이션 -->
-    <nav class="flex flex-wrap gap-2.5">
-      <button id="btn-tab-1" onclick="switchTab(1)" class="tab-active px-5 py-2.5 rounded-xl text-sm font-bold transition">
-        1. 공법심의 자동 업데이트
+    <!-- 탭 메뉴 -->
+    <nav class="flex flex-wrap gap-2">
+      <button id="btn-tab-1" onclick="switchTab(1)" class="tab-active px-4 py-2.5 rounded-xl text-sm font-bold transition">
+        1. 공법심의·매칭 공고
       </button>
-      <button id="btn-tab-2" onclick="switchTab(2)" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-bold transition">
+      <button id="btn-tab-2" onclick="switchTab(2)" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition">
         2. 기술·특허 업데이트
       </button>
-      <button id="btn-tab-3" onclick="switchTab(3)" class="tab-inactive px-5 py-2.5 rounded-xl text-sm font-bold transition">
-        3. AI 기술·특허 방향성 제안
+      <button id="btn-tab-3" onclick="switchTab(3)" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition">
+        3. AI 특허 방향성 제안
       </button>
     </nav>
 
-    <!-- 1번 페이지: 공법심의 자동 업데이트 -->
+    <!-- 1번 탭: 위쪽에 우리 공종 매칭만 딱 보이게 -->
     <section id="page-1" class="space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900">우리 공종 매칭 공법심의 · 입찰 공고 현황</h2>
-            <p class="text-xs text-slate-500 mt-0.5">38개 발주처 및 지자체 게시판에서 핵심 공종 키워드가 감지된 공고입니다.</p>
+            <h2 class="text-base font-bold text-slate-900">우리 공종 매칭 공법심의·공고</h2>
+            <p class="text-xs text-slate-500 mt-0.5">다스코 주력 공종과 연관된 항목만 추려 공법심의·공고 우선으로 보여줍니다.</p>
           </div>
-          <span class="text-xs font-semibold text-dasco-600 bg-dasco-50 px-3 py-1 rounded-full self-start">실시간 자동 필터링</span>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+            <input id="only-review-toggle" type="checkbox" onchange="renderMatchedList()" class="rounded text-dasco-600 focus:ring-dasco-500" />
+            <span>공법심의·공고·선정 건만 보기</span>
+          </label>
         </div>
 
         <div id="matched-list" class="divide-y divide-slate-100">
-          <!-- 샘플 데이터 (실제 JSON 연동 시 자동 교체됨) -->
-          <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">우리 공종 매칭</span>
-                <span class="text-xs font-bold text-dasco-600">한국도로공사(전자조달)</span>
-                <span class="text-xs text-slate-400">| 감지: 오늘 08:00</span>
-              </div>
-              <h3 class="text-sm font-bold text-slate-900">[공법선정] 고속국도 제00호선 방음터널 및 개폐식 방음판 신기술·특허공법 선정 공고</h3>
-              <div class="flex gap-1.5">
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#방음터널</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#개폐식방음판</span>
-              </div>
-            </div>
-            <a href="https://ebid.ex.co.kr/default.do" target="_blank" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-semibold hover:bg-dasco-700 transition text-center">
-              발주처 원문 확인 →
-            </a>
-          </div>
-
-          <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">우리 공종 매칭</span>
-                <span class="text-xs font-bold text-dasco-600">경기도청 고시공고</span>
-                <span class="text-xs text-slate-400">| 감지: 오늘 08:00</span>
-              </div>
-              <h3 class="text-sm font-bold text-slate-900">지방도 000호선 구간 방음벽 PC기초 및 투명방음판 보강공사 자재·공법 심의 안내</h3>
-              <div class="flex gap-1.5">
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#방음벽</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#PC기초</span>
-              </div>
-            </div>
-            <a href="https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1" target="_blank" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-semibold hover:bg-dasco-700 transition text-center">
-              발주처 원문 확인 →
-            </a>
-          </div>
+          <div class="p-8 text-center text-sm text-slate-400">데이터를 불러오는 중입니다...</div>
         </div>
       </div>
 
-      <!-- 38개 전체 모니터링 사이트 바로가기 그리드 -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">38개 발주처 · 지자체 · 신기술 모니터링 현황판</h3>
-            <p class="text-xs text-slate-500 mt-0.5">기관명을 클릭하면 해당 고시·공고/조달 게시판으로 즉시 연결됩니다.</p>
-          </div>
-        </div>
-        <div id="site-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
-          <!-- JS로 38개 기관 자동 렌더링 -->
-        </div>
-      </div>
+      <!-- 38개 전체 사이트는 아래로 접어서 깔끔하게 유지 -->
+      <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+        <summary class="px-6 py-4 cursor-pointer text-xs sm:text-sm font-bold text-slate-700 hover:text-dasco-600 flex items-center justify-between">
+          <span>모니터링 대상 38개 기관 원문 게시판 바로가기 (필요할 때만 펼치기)</span>
+          <span class="text-xs font-medium text-slate-400">펼치기 / 접기</span>
+        </summary>
+        <div id="site-grid" class="px-6 pb-6 pt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+      </details>
     </section>
 
-    <!-- 2번 페이지: 기술·특허 업데이트 -->
-    <section id="page-2" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
-        <div class="mb-5">
-          <h2 class="text-base font-bold text-slate-900">방음시설 · 방재 분야 최신 특허 및 건설신기술 동향</h2>
-          <p class="text-xs text-slate-500 mt-0.5">국토교통과학기술진흥원(KAIA), 기술마켓, LH 동반성장 및 특허 동향 요약입니다.</p>
+    <!-- 2번 탭 -->
+    <section id="page-2" class="hidden">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">방음·방재 분야 주요 기술 동향</h2>
+          <p class="text-xs text-slate-500 mt-0.5">개폐식 방음판, 방음터널 방재, PC기초 및 저주파 저감 기술 요약입니다.</p>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-5 rounded-xl border border-slate-200 hover:border-dasco-500 transition bg-slate-50/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-dasco-700">방음터널 방재 · 개폐식</span>
-              <span class="text-xs text-slate-400">특허/신기술 동향</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1.5">화재 열감지 연동형 자동 개폐식 방음판 및 배연 덕트 일체형 프레임</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">터널 내부 온도 급상승 시 형상기억합금 또는 공압 액추에이터를 이용해 상부 방음판이 외측으로 자동 개방되어 유독가스를 신속 배출하는 기술.</p>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-dasco-50 text-dasco-600">방음터널 방재</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-2">화재·연기 감지 연동 자동 개폐식 방음판</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">터널 내 이상 온도·연기 감지 시 개폐식 패널을 열어 배연 경로를 확보하고 피난 환경을 지원하는 구조입니다.</p>
           </div>
-
-          <div class="p-5 rounded-xl border border-slate-200 hover:border-dasco-500 transition bg-slate-50/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-dasco-700">방음벽 PC기초 · 급속시공</span>
-              <span class="text-xs text-slate-400">특허/신기술 동향</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1.5">고강도 프리캐스트(PC) 기초 블록 및 무용접 지주 체결 브라켓 공법</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">현장 타설 양생 기간을 단축하고 도심지 야간 공사 소음을 줄이기 위해 공장에서 사전 제작된 PC기초와 H형강 지주를 고장력 볼트로 직결하는 구조.</p>
-          </div>
-
-          <div class="p-5 rounded-xl border border-slate-200 hover:border-dasco-500 transition bg-slate-50/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-dasco-700">방음터널 지주(골조)</span>
-              <span class="text-xs text-slate-400">특허/신기술 동향</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1.5">내화 피복 일체형 경량 강관 트러스 지주 및 풍하중 저감형 루버 구조</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">화재 시 골조 붕괴 방지를 위한 내화성능 확보와 동시에 강풍 하중을 분산시켜 기초 단면을 축소할 수 있는 고강도 경량 골조 시스템.</p>
-          </div>
-
-          <div class="p-5 rounded-xl border border-slate-200 hover:border-dasco-500 transition bg-slate-50/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-blue-100 text-dasco-700">친환경 · 저소음 방음판</span>
-              <span class="text-xs text-slate-400">특허/신기술 동향</span>
-            </div>
-            <h3 class="text-sm font-bold text-slate-900 mb-1.5">다중 공명기 적용 저주파 소음 저감형 하이브리드 흡음 방음판</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">기존 흡음재로 차단이 어려운 대형 화물차의 저주파(100~250Hz) 엔진·타이어 소음을 헬름홀츠 공명 구조를 결합해 감쇠시키는 기술.</p>
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-dasco-50 text-dasco-600">방음벽 PC기초</span>
+            <h3 class="text-sm font-bold text-slate-900 mt-2">프리캐스트(PC) 기초 및 지주 체결 고도화</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">현장 시공 시간을 줄이고 기초·지주 접합부의 시공 오차와 구조적 안정성을 높이는 조립식 방향입니다.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3번 페이지: AI 기술·특허 방향성 제안 -->
-    <section id="page-3" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-dasco-100 shadow-sm p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
-          <div>
-            <span class="text-xs font-bold text-dasco-600 bg-dasco-50 px-2.5 py-1 rounded-md">매일 아침 AI R&D 아이디어 브리핑</span>
-            <h2 class="text-lg font-bold text-slate-900 mt-2">기존 특허 융합 기반 신규 특허 출원 방향성 제안</h2>
-          </div>
+    <!-- 3번 탭 -->
+    <section id="page-3" class="hidden">
+      <div class="bg-white rounded-2xl border border-dasco-100 shadow-sm p-6 space-y-4">
+        <div>
+          <span class="text-xs font-bold text-dasco-600 bg-dasco-50 px-2.5 py-1 rounded-md">신규 특허 아이디어 방향</span>
+          <h2 class="text-base font-bold text-slate-900 mt-2">기존 기술 조합 기반 특허 출원 아이디어</h2>
         </div>
-
-        <div id="rd-idea-box" class="mt-5 space-y-4">
-          <div class="p-5 rounded-xl bg-gradient-to-r from-dasco-50 to-white border border-dasco-100">
-            <h3 class="text-base font-extrabold text-dasco-700 mb-2">
-              💡 [제안 1] 모듈형 개폐식 방음판 + 공압식 무전원 비상 배연창 융합 시스템
-            </h3>
-            <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <p><strong>• 기존 기술의 한계:</strong> 기존 방음터널 개폐식 방음판은 전기 모터 구동 방식이 많아 터널 화재로 전원 케이블이 소손될 경우 작동 불능 위험이 있으며, 평상시 유지보수 점검이 번거롭습니다.</p>
-              <p><strong>• 신규 특허 융합 포인트:</strong> 다스코의 기존 <strong>방음터널 지주(골조)</strong> 내부 중공부를 고압 에어 배관으로 활용하고, 솔레노이드 밸브 및 온도 감응형 퓨즈를 결합하여 <strong>정전 시에도 축압기 압력만으로 개폐식 방음판이 즉시 90도 개방</strong>되는 일체형 방재 구조입니다.</p>
-              <p><strong>• 기대 효과:</strong> 별도 배연창 구조물 설치 비용 절감 + 국토부 방음터널 방재 기준 강화에 따른 관급·민자 발주처 신기술/특허공법 심의 가점 확보.</p>
-            </div>
-          </div>
-
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-base font-extrabold text-slate-800 mb-2">
-              💡 [제안 2] 경사지 대응형 높이 조절 PC기초 + 충격 흡수형 지주 베이스 플레이트
-            </h3>
-            <div class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-              <p><strong>• 신규 특허 융합 포인트:</strong> 도로 종단 경사가 심한 구간에서 <strong>방음벽 PC기초</strong>를 계단식으로 시공할 때 발생하는 단차 틈새를 없애기 위해, PC기초 상부에 각도·높이 미세 조정이 가능한 <strong>이중 쐐기형 레벨링 마운트</strong>를 결합한 조립식 기초 특허 방향입니다.</p>
-            </div>
-          </div>
+        <div class="p-4 rounded-xl bg-dasco-50/50 border border-dasco-100 space-y-2">
+          <h3 class="text-sm font-extrabold text-dasco-700">개폐식 방음판 + 방음터널 지주(골조) 연동 모듈</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            방음터널 지주·골조 구조와 개폐식 방음판의 개방 메커니즘, 방재 센서 신호를 하나로 묶어 유지보수성과 비상 대응력을 함께 높이는 특허 콘셉트입니다.
+          </p>
         </div>
       </div>
     </section>
 
   </main>
-
-  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-400">
-      DASCO Co., Ltd. 스마트 기술·공법심의 모니터링 시스템 | 매일 08:00 · 15:00 자동 업데이트
-    </div>
-  </footer>
 
   <script>
     const SITES = [
@@ -319,25 +210,64 @@
       { name: "평택시청", url: "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosiList.do?seCode=01&mId=0401020000" },
       { name: "하남시청", url: "https://www.hanam.go.kr/www/selectGosiList.do?key=171&not_ancmt_se_code=01%2C04&searchCnd=SJ&searchKrwd=" },
       { name: "화성시청", url: "https://www.hscity.go.kr/www/link/BD_notice.do" },
-      { name: "건설사업정보(CALS)", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do" },
-      { name: "국토교통진흥원(KAIA)", url: "https://www.kaia.re.kr/portal/newtec/comparelist.do?menuNo=200076" },
+      { name: "건설사업정보시스템(CALS)", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do" },
+      { name: "국토교통과학기술진흥원(KAIA)", url: "https://www.kaia.re.kr/portal/newtec/comparelist.do?menuNo=200076" },
       { name: "기술마켓(SOC)", url: "https://www.techmarket.kr/techList.do" },
       { name: "LH 동반성장(신기술목록)", url: "https://partner.lh.or.kr/technology/tech_list.asp" },
       { name: "LH 동반성장(신기술현황)", url: "https://partner.lh.or.kr/technology/state01.asp" },
       { name: "LH 동반성장(홍보검색)", url: "https://partner.lh.or.kr/promote/search.asp" },
-      { name: "한국도로교통협회", url: "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02" }
+      { name: "한국도로교통협회(KODIPA)", url: "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02" }
     ];
+
+    let allMatchedNotices = [];
 
     function renderSites() {
       const grid = document.getElementById('site-grid');
       grid.innerHTML = SITES.map(s => `
-        <a href="${s.url}" target="_blank" class="p-3 rounded-xl border border-slate-200 hover:border-dasco-500 hover:bg-dasco-50/50 transition flex flex-col justify-between group">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span class="text-[10px] text-slate-400 group-hover:text-dasco-600">바로가기 ↗</span>
-          </div>
-          <span class="text-xs font-semibold text-slate-700 group-hover:text-dasco-700 truncate">${s.name}</span>
+        <a href="${s.url}" target="_blank" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-dasco-500 hover:bg-dasco-50/60 transition text-xs font-medium text-slate-700 hover:text-dasco-700 truncate">
+          ${s.name} ↗
         </a>
+      `).join('');
+    }
+
+    function renderMatchedList() {
+      const listEl = document.getElementById('matched-list');
+      const onlyReview = document.getElementById('only-review-toggle')?.checked;
+      const filtered = onlyReview
+        ? allMatchedNotices.filter(n => n.is_review_or_notice)
+        : allMatchedNotices;
+
+      document.getElementById('kpi-matched').textContent = `${allMatchedNotices.length}건`;
+      document.getElementById('kpi-review').textContent = `${allMatchedNotices.filter(n => n.is_review_or_notice).length}건`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center space-y-1">
+            <p class="text-sm font-bold text-slate-700">현재 조건에 맞는 우리 공종 공고가 없습니다.</p>
+            <p class="text-xs text-slate-400">매일 08:00 / 15:00 자동 수집 또는 Actions 수동 실행 후 갱신됩니다.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-bold bg-dasco-50 text-dasco-600 border border-dasco-100">우리 공종 매칭</span>
+              ${item.is_review_or_notice ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">공법심의·공고 관련</span>` : ''}
+              <span class="text-xs font-bold text-slate-700">${item.agency}</span>
+              <span class="text-xs text-slate-400">| ${item.detected_at || ''}</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">${item.title}</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${(item.keywords || []).map(k => `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#${k}</span>`).join('')}
+            </div>
+          </div>
+          <a href="${item.url}" target="_blank" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-semibold hover:bg-dasco-700 transition text-center">
+            원문 보기 →
+          </a>
+        </div>
       `).join('');
     }
 
@@ -346,46 +276,26 @@
         document.getElementById(`page-${i}`).classList.toggle('hidden', i !== num);
         const btn = document.getElementById(`btn-tab-${i}`);
         btn.className = i === num
-          ? 'tab-active px-5 py-2.5 rounded-xl text-sm font-bold transition'
-          : 'tab-inactive px-5 py-2.5 rounded-xl text-sm font-bold transition';
+          ? 'tab-active px-4 py-2.5 rounded-xl text-sm font-bold transition'
+          : 'tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition';
       });
     }
 
     async function loadDashboardData() {
       try {
         const res = await fetch('./dashboard_data.json?t=' + Date.now());
-        if (!res.ok) return;
+        if (!res.ok) {
+          renderMatchedList();
+          return;
+        }
         const data = await res.json();
-
         if (data.last_updated) {
           document.getElementById('last-updated').textContent = `최근 업데이트: ${data.last_updated}`;
         }
-        if (typeof data.matched_count === 'number') {
-          document.getElementById('kpi-matched').textContent = `${data.matched_count}건`;
-        }
-        if (data.matched_notices && data.matched_notices.length > 0) {
-          const listEl = document.getElementById('matched-list');
-          listEl.innerHTML = data.matched_notices.map(item => `
-            <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">우리 공종 매칭</span>
-                  <span class="text-xs font-bold text-dasco-600">${item.agency}</span>
-                  <span class="text-xs text-slate-400">| 감지: ${item.detected_at}</span>
-                </div>
-                <h3 class="text-sm font-bold text-slate-900">${item.title}</h3>
-                <div class="flex gap-1.5">
-                  ${(item.keywords || []).map(k => `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#${k}</span>`).join('')}
-                </div>
-              </div>
-              <a href="${item.url}" target="_blank" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-semibold hover:bg-dasco-700 transition text-center">
-                발주처 원문 확인 →
-              </a>
-            </div>
-          `).join('');
-        }
+        allMatchedNotices = Array.isArray(data.matched_notices) ? data.matched_notices : [];
+        renderMatchedList();
       } catch (e) {
-        console.log('초기 샘플 모드 동작 중');
+        renderMatchedList();
       }
     }
 
