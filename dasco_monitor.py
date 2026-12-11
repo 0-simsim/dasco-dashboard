@@ -1,4 +1,3 @@
-import os
 import json
 import time
 import requests
@@ -9,12 +8,26 @@ import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # 다스코(주) 핵심 공종 키워드
-TARGET_KEYWORDS = [
-    "방음벽", "방음판", "방음터널", "방음시설", "방음",
-    "PC기초", "개폐식", "지주", "방재", "배연창", "흡음", "차음", "공법"
+CORE_KEYWORDS = [
+    "방음벽", "방음판", "방음터널", "방음시설",
+    "PC기초", "개폐식방음판", "개폐식"
 ]
 
-# 모니터링 대상 38개 기관 URL
+CONTEXT_KEYWORDS = ["지주", "골조", "방재", "배연", "흡음", "차음"]
+NOISE_CONTEXT = ["방음", "터널", "소음", "방음터널", "방음벽"]
+
+# 공법심의·공고 맥락 단어
+BID_REVIEW_HINTS = [
+    "공법", "심의", "선정", "제안", "공고", "고시", "입찰", "신기술", "특허", "기술평가"
+]
+
+# 제외할 무관한 공종/항목 단어
+EXCLUDE_KEYWORDS = [
+    "보호망", "차광망", "흙막이", "비점처리", "유수지",
+    "가로등", "보안등", "상수도", "하수도", "맨홀", "교량점검",
+    "화재감지시스템", "개인정보", "채용", "인사발령"
+]
+
 TARGET_SITES = [
     {"name": "한국수자원공사(전자조달)", "url": "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml"},
     {"name": "한국수자원공사(WIS)", "url": "https://www.kwater.or.kr/wis/wq/index.do?w2xPath=/wis/ui/index.xml"},
@@ -60,6 +73,23 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 
+def evaluate_item(text):
+    if any(ex in text for ex in EXCLUDE_KEYWORDS):
+        return None
+
+    matched_kws = [kw for kw in CORE_KEYWORDS if kw in text]
+    if not matched_kws and any(nc in text for nc in NOISE_CONTEXT):
+        matched_kws = [ck for ck in CONTEXT_KEYWORDS if ck in text]
+
+    if not matched_kws:
+        return None
+
+    is_review_or_notice = any(hint in text for hint in BID_REVIEW_HINTS)
+    return {
+        "keywords": matched_kws,
+        "is_review_or_notice": is_review_or_notice
+    }
+
 def crawl_sites():
     matched_notices = []
     scan_logs = []
@@ -73,21 +103,24 @@ def crawl_sites():
             found_in_site = False
             for tag in soup.find_all(["a", "td", "span"]):
                 text = " ".join(tag.get_text().split())
-                if len(text) < 8 or len(text) > 150:
+                if len(text) < 8 or len(text) > 160:
                     continue
 
-                matched_kws = [kw for kw in TARGET_KEYWORDS if kw in text]
-                if matched_kws:
+                evaluated = evaluate_item(text)
+                if evaluated:
                     if not any(n["title"] == text for n in matched_notices):
                         matched_notices.append({
                             "agency": site["name"],
                             "title": text,
-                            "keywords": matched_kws,
+                            "keywords": evaluated["keywords"],
+                            "is_review_or_notice": evaluated["is_review_or_notice"],
                             "url": site["url"],
                             "detected_at": datetime.now().strftime("%Y-%m-%d %H:%M")
                         })
                         found_in_site = True
 
+            # 공법심의·공고 관련 항목을 상단에 우선 배치
+            matched_notices.sort(key=lambda x: (not x["is_review_or_notice"], x["agency"]))
             scan_logs.append({"agency": site["name"], "status": "정상", "matched": found_in_site})
         except Exception:
             scan_logs.append({"agency": site["name"], "status": "직접확인필요", "matched": False})
