@@ -28,7 +28,7 @@
   </script>
   <style>
     body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .tab-active { background-color: #004c99; color: #ffffff; box-shadow: 0 4px 12px rgba(0, 76, 153, 0.22); }
+    .tab-active { background-color: #004c99; color: #ffffff; box-shadow: 0 4px 12px rgba(0, 76, 153, 0.2); }
     .tab-inactive { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
     .tab-inactive:hover { background-color: #eff6ff; color: #004c99; border-color: #bfdbfe; }
   </style>
@@ -45,9 +45,9 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-base sm:text-lg text-dasco-700">DASCO 다스코(주)</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의 포커스</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의 대시보드</span>
           </div>
-          <p class="text-xs text-slate-500 hidden sm:block">우리 공종 매칭 공법심의 · 신기술 · 특허 방향성</p>
+          <p class="text-xs text-slate-500 hidden sm:block">방음벽 · 방음판 · 방음터널 · 지주/골조 · PC기초 · 개폐식 · 방재</p>
         </div>
       </div>
 
@@ -65,40 +65,10 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- 상단 핵심 요약 3카드 -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-white p-5 rounded-2xl border border-dasco-100 shadow-sm">
-        <p class="text-xs font-semibold text-dasco-600">우리 공종 매칭 건수</p>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span id="kpi-matched" class="text-2xl font-extrabold text-dasco-700">0건</span>
-          <span class="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full">핵심 공종 선별</span>
-        </div>
-        <p class="mt-1 text-xs text-slate-500">방음벽·방음판·방음터널·지주·PC기초·개폐식·방재</p>
-      </div>
-
-      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
-        <p class="text-xs font-semibold text-slate-500">공법심의·공고 우선 분류</p>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span id="kpi-review" class="text-2xl font-extrabold text-slate-900">0건</span>
-          <span class="text-xs font-medium text-dasco-600 bg-dasco-50 px-2 py-0.5 rounded-full">상단 우선 노출</span>
-        </div>
-        <p class="mt-1 text-xs text-slate-400">공법·심의·선정·공고·고시·입찰 관련 건</p>
-      </div>
-
-      <div class="bg-gradient-to-br from-dasco-600 to-dasco-700 p-5 rounded-2xl text-white shadow-sm">
-        <p class="text-xs font-semibold text-blue-100">자동 모니터링 스케줄</p>
-        <div class="mt-1.5 flex items-baseline justify-between">
-          <span class="text-xl font-bold">08:00 · 15:00</span>
-          <span class="text-xs font-semibold bg-white/20 px-2 py-0.5 rounded-full">38개 기관</span>
-        </div>
-        <p class="mt-1 text-xs text-blue-100">원문 링크로 해당 공고 바로 확인</p>
-      </div>
-    </section>
-
     <!-- 탭 메뉴 -->
     <nav class="flex flex-wrap gap-2">
       <button id="btn-tab-1" onclick="switchTab(1)" class="tab-active px-4 py-2.5 rounded-xl text-sm font-bold transition">
-        1. 공법심의·매칭 공고
+        1. 공법심의·매칭 현황
       </button>
       <button id="btn-tab-2" onclick="switchTab(2)" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition">
         2. 기술·특허 업데이트
@@ -108,33 +78,48 @@
       </button>
     </nav>
 
-    <!-- 1번 탭: 위쪽에 우리 공종 매칭만 딱 보이게 -->
+    <!-- 1번 탭 -->
     <section id="page-1" class="space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">우리 공종 매칭 공법심의·공고</h2>
-            <p class="text-xs text-slate-500 mt-0.5">다스코 주력 공종과 연관된 항목만 추려 공법심의·공고 우선으로 보여줍니다.</p>
+
+      <!-- [상단] 공법심의 공고 선정 건 (공종매칭) -->
+      <div class="bg-white rounded-2xl border-2 border-dasco-100 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 bg-dasco-50/60 border-b border-dasco-100 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-dasco-600"></span>
+            <h2 class="text-base sm:text-lg font-extrabold text-dasco-700">공법심의 공고 선정 건 (공종매칭)</h2>
           </div>
-          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-            <input id="only-review-toggle" type="checkbox" onchange="renderMatchedList()" class="rounded text-dasco-600 focus:ring-dasco-500" />
-            <span>공법심의·공고·선정 건만 보기</span>
-          </label>
+          <span id="badge-top-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-dasco-600 text-white">0건</span>
         </div>
 
-        <div id="matched-list" class="divide-y divide-slate-100">
-          <div class="p-8 text-center text-sm text-slate-400">데이터를 불러오는 중입니다...</div>
+        <div id="top-matched-list" class="divide-y divide-slate-100">
+          <div class="p-8 text-center text-sm font-medium text-slate-500">해당건이 없습니다.</div>
         </div>
       </div>
 
-      <!-- 38개 전체 사이트는 아래로 접어서 깔끔하게 유지 -->
+      <!-- [하단] 새로 업데이트 되는 공법심의 목록 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">새로 업데이트 되는 공법심의 목록</h2>
+            <p class="text-xs text-slate-500 mt-0.5">수집된 공법심의·공고 항목을 간략히 정리했습니다.</p>
+          </div>
+          <span id="badge-recent-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0건</span>
+        </div>
+
+        <div id="recent-review-list" class="divide-y divide-slate-100">
+          <div class="p-8 text-center text-sm font-medium text-slate-400">해당건이 없습니다.</div>
+        </div>
+      </div>
+
+      <!-- 38개 기관 접이식 바로가기 -->
       <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm">
         <summary class="px-6 py-4 cursor-pointer text-xs sm:text-sm font-bold text-slate-700 hover:text-dasco-600 flex items-center justify-between">
-          <span>모니터링 대상 38개 기관 원문 게시판 바로가기 (필요할 때만 펼치기)</span>
+          <span>모니터링 대상 38개 기관 게시판 바로가기</span>
           <span class="text-xs font-medium text-slate-400">펼치기 / 접기</span>
         </summary>
         <div id="site-grid" class="px-6 pb-6 pt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
       </details>
+
     </section>
 
     <!-- 2번 탭 -->
@@ -142,7 +127,7 @@
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
         <div>
           <h2 class="text-base font-bold text-slate-900">방음·방재 분야 주요 기술 동향</h2>
-          <p class="text-xs text-slate-500 mt-0.5">개폐식 방음판, 방음터널 방재, PC기초 및 저주파 저감 기술 요약입니다.</p>
+          <p class="text-xs text-slate-500 mt-0.5">개폐식 방음판, 방음터널 방재, PC기초 및 소음 저감 기술 요약입니다.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
@@ -219,56 +204,80 @@
       { name: "한국도로교통협회(KODIPA)", url: "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02" }
     ];
 
-    let allMatchedNotices = [];
+    const CORE_TRADE_TERMS = [
+      "방음벽", "방음판", "방음터널", "방음시설", "방음",
+      "PC기초", "개폐식", "지주", "골조", "방재", "배연", "흡음", "차음"
+    ];
+
+    const SELECTION_REVIEW_TERMS = [
+      "공법", "심의", "선정", "공고", "고시", "입찰", "제안", "기술평가"
+    ];
 
     function renderSites() {
       const grid = document.getElementById('site-grid');
       grid.innerHTML = SITES.map(s => `
-        <a href="${s.url}" target="_blank" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-dasco-500 hover:bg-dasco-50/60 transition text-xs font-medium text-slate-700 hover:text-dasco-700 truncate">
-          ${s.name} ↗
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-dasco-500 hover:bg-dasco-50/60 transition text-xs font-medium text-slate-700 hover:text-dasco-700 truncate">
+          ${s.name} →
         </a>
       `).join('');
     }
 
-    function renderMatchedList() {
-      const listEl = document.getElementById('matched-list');
-      const onlyReview = document.getElementById('only-review-toggle')?.checked;
-      const filtered = onlyReview
-        ? allMatchedNotices.filter(n => n.is_review_or_notice)
-        : allMatchedNotices;
+    function hasTradeMatch(item) {
+      const kws = Array.isArray(item.keywords) ? item.keywords : [];
+      const text = `${item.title || ''} ${kws.join(' ')}`;
+      return CORE_TRADE_TERMS.some(term => text.includes(term));
+    }
 
-      document.getElementById('kpi-matched').textContent = `${allMatchedNotices.length}건`;
-      document.getElementById('kpi-review').textContent = `${allMatchedNotices.filter(n => n.is_review_or_notice).length}건`;
+    function isSelectionOrReview(item) {
+      if (item.is_review_or_notice === true) return true;
+      const text = `${item.title || ''} ${(item.keywords || []).join(' ')}`;
+      return SELECTION_REVIEW_TERMS.some(term => text.includes(term));
+    }
 
-      if (!filtered.length) {
-        listEl.innerHTML = `
-          <div class="p-10 text-center space-y-1">
-            <p class="text-sm font-bold text-slate-700">현재 조건에 맞는 우리 공종 공고가 없습니다.</p>
-            <p class="text-xs text-slate-400">매일 08:00 / 15:00 자동 수집 또는 Actions 수동 실행 후 갱신됩니다.</p>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(item => `
-        <div class="p-5 hover:bg-slate-50/80 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-xs font-bold bg-dasco-50 text-dasco-600 border border-dasco-100">우리 공종 매칭</span>
-              ${item.is_review_or_notice ? `<span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">공법심의·공고 관련</span>` : ''}
-              <span class="text-xs font-bold text-slate-700">${item.agency}</span>
-              <span class="text-xs text-slate-400">| ${item.detected_at || ''}</span>
+    function renderRow(item, highlightTop = false) {
+      const kws = Array.isArray(item.keywords) ? item.keywords : [];
+      return `
+        <div class="px-6 py-4 hover:bg-slate-50/80 transition flex items-center justify-between gap-4">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              ${highlightTop ? `<span class="px-2 py-0.5 rounded font-bold bg-dasco-600 text-white">공종매칭</span>` : `<span class="px-2 py-0.5 rounded font-semibold bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의</span>`}
+              <span class="font-bold text-slate-800">${item.agency || '기관 미상'}</span>
+              ${item.detected_at ? `<span class="text-slate-400">${item.detected_at}</span>` : ''}
+              ${kws.slice(0, 3).map(k => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">#${k}</span>`).join('')}
             </div>
-            <h3 class="text-sm font-bold text-slate-900 leading-snug">${item.title}</h3>
-            <div class="flex flex-wrap gap-1.5">
-              ${(item.keywords || []).map(k => `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">#${k}</span>`).join('')}
-            </div>
+            <p class="text-sm font-bold text-slate-900 truncate">${item.title || ''}</p>
           </div>
-          <a href="${item.url}" target="_blank" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-semibold hover:bg-dasco-700 transition text-center">
-            원문 보기 →
+          <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-lg ${highlightTop ? 'bg-dasco-600 text-white hover:bg-dasco-700' : 'bg-white text-dasco-600 border border-dasco-200 hover:bg-dasco-50'} text-xs font-bold transition">
+            바로가기 →
           </a>
         </div>
-      `).join('');
+      `;
+    }
+
+    function renderSections(notices) {
+      const list = Array.isArray(notices) ? notices : [];
+
+      // 상단: 공법심의 공고 선정 건 (공종매칭)
+      const topMatched = list.filter(item => hasTradeMatch(item) && isSelectionOrReview(item));
+      const topEl = document.getElementById('top-matched-list');
+      document.getElementById('badge-top-count').textContent = `${topMatched.length}건`;
+
+      if (!topMatched.length) {
+        topEl.innerHTML = `<div class="p-8 text-center text-sm font-semibold text-slate-500">해당건이 없습니다.</div>`;
+      } else {
+        topEl.innerHTML = topMatched.map(item => renderRow(item, true)).join('');
+      }
+
+      // 하단: 새로 업데이트 되는 공법심의 목록
+      const recentReviews = list.filter(item => isSelectionOrReview(item));
+      const recentEl = document.getElementById('recent-review-list');
+      document.getElementById('badge-recent-count').textContent = `${recentReviews.length}건`;
+
+      if (!recentReviews.length) {
+        recentEl.innerHTML = `<div class="p-8 text-center text-sm font-medium text-slate-400">해당건이 없습니다.</div>`;
+      } else {
+        recentEl.innerHTML = recentReviews.map(item => renderRow(item, false)).join('');
+      }
     }
 
     function switchTab(num) {
@@ -285,17 +294,16 @@
       try {
         const res = await fetch('./dashboard_data.json?t=' + Date.now());
         if (!res.ok) {
-          renderMatchedList();
+          renderSections([]);
           return;
         }
         const data = await res.json();
         if (data.last_updated) {
           document.getElementById('last-updated').textContent = `최근 업데이트: ${data.last_updated}`;
         }
-        allMatchedNotices = Array.isArray(data.matched_notices) ? data.matched_notices : [];
-        renderMatchedList();
+        renderSections(data.matched_notices || []);
       } catch (e) {
-        renderMatchedList();
+        renderSections([]);
       }
     }
 
