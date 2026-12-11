@@ -1,319 +1,37 @@
 {
-  "last_updated": "2026-12-11 01:57:01",
-  "matched_count": 34,
+  "last_updated": "2026-12-11 22:57:49",
+  "matched_count": 3,
   "matched_notices": [
-    {
-      "agency": "경기도청 고시공고",
-      "title": "지방재정통합공개시스템",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "경기도청 고시공고",
-      "title": "중기지방재정계획",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "경기도청 고시공고",
-      "title": "지방재정 투자심사",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "남양주시청",
-      "title": "남양주시 자율방재단",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.nyj.go.kr/www/selectEminwonWebList.do?key=2492",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "동두천시청",
-      "title": "지방재정투자심사",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.ddc.go.kr/ddc/selectGosiList.do?key=340&not_ancmt_se_code=04&searchCnd=SJ&searchKrwd=",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "오산시청",
-      "title": "중기지방재정개요",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.osan.go.kr/portal/saeol/gosi/list.do?mId=0302010000",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "오산시청",
-      "title": "지방재정투/융자심사",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.osan.go.kr/portal/saeol/gosi/list.do?mId=0302010000",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "오산시청",
-      "title": "지방재정투/융자심사 안내",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://www.osan.go.kr/portal/saeol/gosi/list.do?mId=0302010000",
-      "detected_at": "2026-12-11 01:55"
-    },
-    {
-      "agency": "건설사업정보시스템(CALS)",
-      "title": "특정공법 후보모집",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "자재·공법 홍보방",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "자재ㆍ공법 기술 홍보회",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "자재·공법 심의",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "자재ㆍ공법 선정심의 결과",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
     {
       "agency": "LH 동반성장(신기술목록)",
       "title": "재난 발생 시 배연 및 환기를 위한 방음터널용 공압식 자동 개폐 시스템 기술(AOS공법)",
       "keywords": [
-        "방음터널",
-        "방음",
-        "공법"
+        "방음터널"
       ],
+      "is_review_or_notice": true,
       "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "강관구조체인 선도관 내부에 설치된 유압장치를 활용하여 직선 및 곡선 선형 굴진이 가능한 지중 구조물 축조 공법",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "옥수수전분 기반 전단농화 메커니즘 전색기술과 이를 이용한 노천발파 공법",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "거더상면에 곡선덕트 연결구와 2차긴장 정착구를 적용한 PSC거더 공법(C-거더 공법)",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "라이닝재 보호필름 제거장치와 견인안내장치 및 악취정화부를 이용한 하수관로 비굴착 전체보수공법",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "부분철근 및 균열유도장치를 이용한 철근 콘크리트 포장 공법(ARCP공법)",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
+      "detected_at": "2026-12-11 22:57"
     },
     {
       "agency": "LH 동반성장(신기술목록)",
       "title": "방음시설을 지지하는 저중심 변단면 PSC 거더 공법 (NB-Girder)",
       "keywords": [
-        "방음시설",
-        "방음",
-        "공법"
+        "방음시설"
       ],
+      "is_review_or_notice": true,
       "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술현황)",
-      "title": "수팽창하는 아크릴레이트를 합지한 합성고분자계 시트와 도막재를 활용한 누수감지형 노출 복합방수공법",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/technology/state01.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "자재∙공법 홍보방",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 옥수수전분 기반 전단농화 메커니즘 전색기술과 이를 이용한 노천발파 공법 공종 : 토목 / 토공 / 기타 업체명 : (주)석성발파엔지니어링 기술구분 : NET(건설신기술), 특허기술·공법 등재일 : 2026.11.26",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 창틀 비철거 처짐 복원 공법(특허 제10-2928616호) 공종 : 건축 / 창호 및 유리 업체명 : 청개구리샤시 기술구분 : 특허기술·공법 등재일 : 2026.11.20",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 수직보호망 자동 제조 시스템 및 그 제조 방법 공종 : 공통 / 가설공 업체명 : 세현산업주식회사 기술구분 : 특허기술·공법 등재일 : 2026.10.30",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 갱폼 건축현장용 작업효율 증진을 위한 슬라브 차광망 시공장치 공종 : 공통 / 가설공 업체명 : 세현산업주식회사 기술구분 : 특허기술·공법 등재일 : 2026.10.23",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
+      "detected_at": "2026-12-11 22:57"
     },
     {
       "agency": "LH 동반성장(홍보검색)",
       "title": "명칭 : 양면 유지보수형 투명방음판(방음패널장치 및 방음패널장치의 방음판 교체방법) 공종 : 토목 / 부대공 / 방음시설 업체명 : (주)태건 기술구분 : 특허기술·공법 등재일 : 2026.09.22",
       "keywords": [
         "방음판",
-        "방음시설",
-        "방음",
-        "공법"
+        "방음시설"
       ],
+      "is_review_or_notice": true,
       "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 두부 고정형 흙막이 구조체 및 그 시공방법 [HRW(Helix Retaining Wall)공법] 공종 : 토목 / 토공 / 기타 업체명 : (주)유앤에스엔지니어링 기술구분 : 특허기술·공법 등재일 : 2026.08.03",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 자연형 비점처리시설 공종 : 토목 / 유수지시설 / 기타 업체명 : (주)한국수안 기술구분 : NET(환경신기술), 특허기술·공법 등재일 : 2026.07.03",
-      "keywords": [
-        "공법"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : IoT기반 광케이블식 화재감지시스템 공종 : 전기 / 방재설비 업체명 : (주)전원테크 기술구분 : 우수조달제품, 특허제품·자재, 기타 등재일 : 2026.05.19",
-      "keywords": [
-        "방재"
-      ],
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 01:56"
-    },
-    {
-      "agency": "한국도로교통협회(KODIPA)",
-      "title": "방재분야 특수전문교육",
-      "keywords": [
-        "방재"
-      ],
-      "url": "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02",
-      "detected_at": "2026-12-11 01:57"
-    },
-    {
-      "agency": "한국도로교통협회(KODIPA)",
-      "title": "방재전문인력 보수교육",
-      "keywords": [
-        "방재"
-      ],
-      "url": "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02",
-      "detected_at": "2026-12-11 01:57"
-    },
-    {
-      "agency": "한국도로교통협회(KODIPA)",
-      "title": "방재관리대책대행자",
-      "keywords": [
-        "방재"
-      ],
-      "url": "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02",
-      "detected_at": "2026-12-11 01:57"
-    },
-    {
-      "agency": "한국도로교통협회(KODIPA)",
-      "title": "방재관리대책대행자란?",
-      "keywords": [
-        "방재"
-      ],
-      "url": "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02",
-      "detected_at": "2026-12-11 01:57"
+      "detected_at": "2026-12-11 22:57"
     }
   ],
   "site_status": [
@@ -340,7 +58,7 @@
     {
       "agency": "경기도청 고시공고",
       "status": "정상",
-      "matched": true
+      "matched": false
     },
     {
       "agency": "고양시청",
@@ -375,12 +93,12 @@
     {
       "agency": "남양주시청",
       "status": "정상",
-      "matched": true
+      "matched": false
     },
     {
       "agency": "동두천시청",
       "status": "정상",
-      "matched": true
+      "matched": false
     },
     {
       "agency": "부천시청",
@@ -400,7 +118,7 @@
     {
       "agency": "오산시청",
       "status": "정상",
-      "matched": true
+      "matched": false
     },
     {
       "agency": "의왕시청",
@@ -475,7 +193,7 @@
     {
       "agency": "건설사업정보시스템(CALS)",
       "status": "정상",
-      "matched": true
+      "matched": false
     },
     {
       "agency": "국토교통과학기술진흥원(KAIA)",
@@ -495,7 +213,7 @@
     {
       "agency": "LH 동반성장(신기술현황)",
       "status": "정상",
-      "matched": true
+      "matched": false
     },
     {
       "agency": "LH 동반성장(홍보검색)",
@@ -505,7 +223,7 @@
     {
       "agency": "한국도로교통협회(KODIPA)",
       "status": "정상",
-      "matched": true
+      "matched": false
     }
   ]
 }
