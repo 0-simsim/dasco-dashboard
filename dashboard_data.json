@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11 22:57:49",
+  "last_updated": "2026-12-12 12:19:39",
   "matched_count": 3,
   "matched_notices": [
     {
@@ -10,7 +10,7 @@
       ],
       "is_review_or_notice": true,
       "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 22:57"
+      "detected_at": "2026-12-12 12:19"
     },
     {
       "agency": "LH 동반성장(신기술목록)",
@@ -20,7 +20,7 @@
       ],
       "is_review_or_notice": true,
       "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-11 22:57"
+      "detected_at": "2026-12-12 12:19"
     },
     {
       "agency": "LH 동반성장(홍보검색)",
@@ -31,7 +31,7 @@
       ],
       "is_review_or_notice": true,
       "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-11 22:57"
+      "detected_at": "2026-12-12 12:19"
     }
   ],
   "site_status": [
@@ -57,12 +57,12 @@
     },
     {
       "agency": "경기도청 고시공고",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "고양시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
@@ -72,17 +72,17 @@
     },
     {
       "agency": "광주시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "구리시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "군포시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
@@ -97,32 +97,32 @@
     },
     {
       "agency": "동두천시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "부천시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "수원시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "시흥시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "오산시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "의왕시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
@@ -132,7 +132,7 @@
     },
     {
       "agency": "안성시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
@@ -142,17 +142,17 @@
     },
     {
       "agency": "의정부시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "안산시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "양주시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
@@ -172,17 +172,17 @@
     },
     {
       "agency": "포천시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "평택시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
       "agency": "하남시청",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
@@ -192,7 +192,7 @@
     },
     {
       "agency": "건설사업정보시스템(CALS)",
-      "status": "정상",
+      "status": "직접확인필요",
       "matched": false
     },
     {
