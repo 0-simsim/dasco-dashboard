@@ -7,30 +7,72 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-# 다스코(주) 핵심 공종 키워드
-CORE_KEYWORDS = [
-    "방음벽", "방음판", "방음터널", "방음시설",
+# 1. 다스코(주) 우리 공종 키워드
+TRADE_KEYWORDS = [
+    "방음벽", "방음판", "방음터널", "방음시설", "방음",
     "PC기초", "개폐식방음판", "개폐식"
 ]
 
-CONTEXT_KEYWORDS = ["지주", "골조", "방재", "배연", "흡음", "차음"]
-NOISE_CONTEXT = ["방음", "터널", "소음", "방음터널", "방음벽"]
-
-# 공법심의·공고 맥락 단어
-BID_REVIEW_HINTS = [
-    "공법", "심의", "선정", "제안", "공고", "고시", "입찰", "신기술", "특허", "기술평가"
+# 2. 공법심의 직접 키워드
+SIMUI_KEYWORDS = [
+    "공법심의", "특정공법", "공법선정", "심의공고", "심의대상", "심의 대상", "공법 심의", "공법 선정"
 ]
 
-# 제외할 무관한 공종/항목 단어
+# 3. 제외 키워드
 EXCLUDE_KEYWORDS = [
-    "보호망", "차광망", "흙막이", "비점처리", "유수지",
-    "가로등", "보안등", "상수도", "하수도", "맨홀", "교량점검",
-    "화재감지시스템", "개인정보", "채용", "인사발령"
+    "기술설명서", "홍보", "신기술목록", "신기술현황", "보호망", "차광망",
+    "흙막이", "비점처리", "유수지", "가로등", "보안등", "상수도", "하수도",
+    "맨홀", "교량점검", "화재감지", "채용", "인사발령", "개인정보", "로그인", "회원가입"
 ]
 
+# 주요 6대 기관 (각 기관별 최신 공법심의 3~4건 미리보기용)
+MAJOR_6_AGENCIES = [
+    {
+        "id": "cals",
+        "name": "건설신기술·특허플랫폼 (CALS)",
+        "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do",
+        "filter_simui": False
+    },
+    {
+        "id": "lh",
+        "name": "LH 공법심의 (한국토지주택공사)",
+        "url": "https://ebid.lh.or.kr/",
+        "filter_simui": True
+    },
+    {
+        "id": "sh",
+        "name": "SH 공법심의 (서울주택도시공사)",
+        "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/list.do",
+        "filter_simui": True
+    },
+    {
+        "id": "kwater",
+        "name": "한국수자원공사 (K-water)",
+        "url": "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml",
+        "filter_simui": True
+    },
+    {
+        "id": "krc",
+        "name": "한국농어촌공사 (KRC)",
+        "url": "https://www.ekr.or.kr/Kkrpub/index.krc",
+        "filter_simui": True
+    },
+    {
+        "id": "ex",
+        "name": "한국도로공사 (EX)",
+        "url": "https://ebid.ex.co.kr/default.do",
+        "filter_simui": True
+    }
+]
+
+# 전체 감시 대상 게시판 (상단 공종매칭 공법심의 탐지용)
 TARGET_SITES = [
+    {"name": "건설신기술·특허플랫폼(CALS)", "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"},
+    {"name": "LH 공법심의(한국토지주택공사)", "url": "https://ebid.lh.or.kr/"},
+    {"name": "SH 공법심의(서울주택도시공사)", "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/list.do"},
     {"name": "한국수자원공사(전자조달)", "url": "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml"},
     {"name": "한국수자원공사(WIS)", "url": "https://www.kwater.or.kr/wis/wq/index.do?w2xPath=/wis/ui/index.xml"},
+    {"name": "한국농어촌공사(KRC)", "url": "https://www.ekr.or.kr/Kkrpub/index.krc"},
     {"name": "한국도로공사(전자조달)", "url": "https://ebid.ex.co.kr/default.do"},
     {"name": "한국도로공사(도공마켓)", "url": "https://market.ex.co.kr:5004/websquare/websquare.jsp?w2xPath=/w2/index.xml&lChk=Y&uId=20"},
     {"name": "경기도청 고시공고", "url": "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1"},
@@ -60,12 +102,6 @@ TARGET_SITES = [
     {"name": "평택시청", "url": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosiList.do?seCode=01&mId=0401020000"},
     {"name": "하남시청", "url": "https://www.hanam.go.kr/www/selectGosiList.do?key=171&not_ancmt_se_code=01%2C04&searchCnd=SJ&searchKrwd="},
     {"name": "화성시청", "url": "https://www.hscity.go.kr/www/link/BD_notice.do"},
-    {"name": "건설사업정보시스템(CALS)", "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"},
-    {"name": "국토교통과학기술진흥원(KAIA)", "url": "https://www.kaia.re.kr/portal/newtec/comparelist.do?menuNo=200076"},
-    {"name": "기술마켓(SOC)", "url": "https://www.techmarket.kr/techList.do"},
-    {"name": "LH 동반성장(신기술목록)", "url": "https://partner.lh.or.kr/technology/tech_list.asp"},
-    {"name": "LH 동반성장(신기술현황)", "url": "https://partner.lh.or.kr/technology/state01.asp"},
-    {"name": "LH 동반성장(홍보검색)", "url": "https://partner.lh.or.kr/promote/search.asp"},
     {"name": "한국도로교통협회(KODIPA)", "url": "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02"}
 ]
 
@@ -73,70 +109,95 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 
-def evaluate_item(text):
+def check_simui_and_trade(text):
     if any(ex in text for ex in EXCLUDE_KEYWORDS):
         return None
-
-    matched_kws = [kw for kw in CORE_KEYWORDS if kw in text]
-    if not matched_kws and any(nc in text for nc in NOISE_CONTEXT):
-        matched_kws = [ck for ck in CONTEXT_KEYWORDS if ck in text]
-
-    if not matched_kws:
+    if not any(sk in text for sk in SIMUI_KEYWORDS):
         return None
+    matched_trades = [tk for tk in TRADE_KEYWORDS if tk in text]
+    if not matched_trades:
+        return None
+    return matched_trades
 
-    is_review_or_notice = any(hint in text for hint in BID_REVIEW_HINTS)
-    return {
-        "keywords": matched_kws,
-        "is_review_or_notice": is_review_or_notice
-    }
+def crawl_major_previews():
+    previews = []
+    for agency in MAJOR_6_AGENCIES:
+        items = []
+        try:
+            resp = requests.get(agency["url"], headers=HEADERS, timeout=15, verify=False)
+            resp.encoding = resp.apparent_encoding
+            soup = BeautifulSoup(resp.text, "html.parser")
+
+            for tag in soup.find_all(["a", "td"]):
+                text = " ".join(tag.get_text().split())
+                if len(text) < 10 or len(text) > 120:
+                    continue
+                if any(ex in text for ex in EXCLUDE_KEYWORDS):
+                    continue
+
+                # 공법심의 전용 필터 또는 공고성 제목 추출
+                if agency["filter_simui"]:
+                    if not any(sk in text for sk in SIMUI_KEYWORDS):
+                        continue
+                else:
+                    if not any(k in text for k in ["공법", "심의", "신기술", "선정", "공고", "도로", "교량", "터널", "방음"]):
+                        continue
+
+                if text not in [i["title"] for i in items]:
+                    items.append({
+                        "title": text,
+                        "url": agency["url"]
+                    })
+                if len(items) >= 4:
+                    break
+        except Exception:
+            pass
+
+        previews.append({
+            "id": agency["id"],
+            "name": agency["name"],
+            "url": agency["url"],
+            "items": items[:4]
+        })
+        time.sleep(0.4)
+    return previews
 
 def crawl_sites():
-    matched_notices = []
-    scan_logs = []
-
+    matched_simui = []
     for site in TARGET_SITES:
         try:
             resp = requests.get(site["url"], headers=HEADERS, timeout=15, verify=False)
             resp.encoding = resp.apparent_encoding
             soup = BeautifulSoup(resp.text, "html.parser")
 
-            found_in_site = False
             for tag in soup.find_all(["a", "td", "span"]):
                 text = " ".join(tag.get_text().split())
                 if len(text) < 8 or len(text) > 160:
                     continue
 
-                evaluated = evaluate_item(text)
-                if evaluated:
-                    if not any(n["title"] == text for n in matched_notices):
-                        matched_notices.append({
-                            "agency": site["name"],
-                            "title": text,
-                            "keywords": evaluated["keywords"],
-                            "is_review_or_notice": evaluated["is_review_or_notice"],
-                            "url": site["url"],
-                            "detected_at": datetime.now().strftime("%Y-%m-%d %H:%M")
-                        })
-                        found_in_site = True
-
-            # 공법심의·공고 관련 항목을 상단에 우선 배치
-            matched_notices.sort(key=lambda x: (not x["is_review_or_notice"], x["agency"]))
-            scan_logs.append({"agency": site["name"], "status": "정상", "matched": found_in_site})
+                trades = check_simui_and_trade(text)
+                if trades and not any(n["title"] == text for n in matched_simui):
+                    matched_simui.append({
+                        "agency": site["name"],
+                        "title": text,
+                        "keywords": trades,
+                        "url": site["url"],
+                        "detected_at": datetime.now().strftime("%Y-%m-%d %H:%M")
+                    })
         except Exception:
-            scan_logs.append({"agency": site["name"], "status": "직접확인필요", "matched": False})
-
-        time.sleep(0.5)
-
-    return matched_notices, scan_logs
+            pass
+        time.sleep(0.4)
+    return matched_simui
 
 if __name__ == "__main__":
-    notices, logs = crawl_sites()
+    simui_list = crawl_sites()
+    major_previews = crawl_major_previews()
 
     output = {
         "last_updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "matched_count": len(notices),
-        "matched_notices": notices,
-        "site_status": logs
+        "matched_count": len(simui_list),
+        "matched_notices": simui_list,
+        "major_previews": major_previews
     }
 
     with open("dashboard_data.json", "w", encoding="utf-8") as f:
