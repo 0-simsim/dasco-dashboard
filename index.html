@@ -62,7 +62,7 @@
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
 
-    <!-- [1순위 메인 구역] 공법심의 공고 선정 건 (공종매칭) -->
+    <!-- [1순위 최상단] 공법심의 공고 선정 건 (공종매칭) -->
     <section class="bg-white rounded-2xl border-2 border-dasco-100 shadow-sm overflow-hidden">
       <div class="px-6 py-4 bg-gradient-to-r from-dasco-50 to-white border-b border-dasco-100 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -80,15 +80,26 @@
       </div>
     </section>
 
-    <!-- [2순위 보조 구역] 기술·특허 동향 및 AI 특허 방향성 제안 (하단 분리 배치) -->
+    <!-- [2순위 중간 구역] 주요 6대 기관 최신 공법심의 미리보기 (기관별 3~4건) -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">주요 6대 기관 최신 공법심의 미리보기</h2>
+          <p class="text-xs text-slate-500">건설신기술·특허플랫폼, LH, SH, 수자원공사, 농어촌공사, 도로공사의 최신 심의 현황(3~4건)입니다.</p>
+        </div>
+      </div>
+
+      <div id="major-preview-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- JS에서 6개 기관 카드 렌더링 -->
+      </div>
+    </section>
+
+    <!-- [3순위 하단 구역] 기술·특허 동향 및 AI 특허 방향성 제안 -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- 좌측 카드: 기술·특허 업데이트 -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div>
-            <span class="text-[11px] font-bold text-dasco-600 bg-dasco-50 px-2 py-0.5 rounded">R&D 참고</span>
-            <h2 class="text-base font-bold text-slate-900 mt-1">방음·방재 주요 기술 동향</h2>
-          </div>
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-[11px] font-bold text-dasco-600 bg-dasco-50 px-2 py-0.5 rounded">R&D 참고</span>
+          <h2 class="text-base font-bold text-slate-900 mt-1">방음·방재 주요 기술 동향</h2>
         </div>
 
         <div class="space-y-3">
@@ -103,13 +114,10 @@
         </div>
       </div>
 
-      <!-- 우측 카드: AI 특허 방향성 제안 -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div>
-            <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">특허 기획</span>
-            <h2 class="text-base font-bold text-slate-900 mt-1">AI 특허 방향성 제안</h2>
-          </div>
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">특허 기획</span>
+          <h2 class="text-base font-bold text-slate-900 mt-1">AI 특허 방향성 제안</h2>
         </div>
 
         <div class="space-y-3">
@@ -125,10 +133,10 @@
       </div>
     </section>
 
-    <!-- [3순위 하단 구역] 모니터링 대상 발주처·지자체 바로가기 -->
+    <!-- [4순위 맨 아래] 전체 발주처·지자체 게시판 바로가기 -->
     <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm">
       <summary class="px-6 py-4 cursor-pointer text-xs sm:text-sm font-bold text-slate-700 hover:text-dasco-600 flex items-center justify-between">
-        <span>감시 대상 발주처·지자체 게시판 바로가기</span>
+        <span>전체 발주처·지자체 게시판 바로가기</span>
         <span class="text-xs font-medium text-slate-400">펼치기 / 접기</span>
       </summary>
       <div id="site-grid" class="px-6 pb-6 pt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
@@ -137,10 +145,22 @@
   </main>
 
   <script>
+    const DEFAULT_MAJOR_6 = [
+      { id: "cals", name: "건설신기술·특허플랫폼 (CALS)", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do", items: [] },
+      { id: "lh", name: "LH 공법심의 (한국토지주택공사)", url: "https://ebid.lh.or.kr/", items: [] },
+      { id: "sh", name: "SH 공법심의 (서울주택도시공사)", url: "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/list.do", items: [] },
+      { id: "kwater", name: "한국수자원공사 (K-water)", url: "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml", items: [] },
+      { id: "krc", name: "한국농어촌공사 (KRC)", url: "https://www.ekr.or.kr/Kkrpub/index.krc", items: [] },
+      { id: "ex", name: "한국도로공사 (EX)", url: "https://ebid.ex.co.kr/default.do", items: [] }
+    ];
+
     const SITES = [
-      { name: "CALS 공법심의 현황", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do" },
+      { name: "건설신기술·특허플랫폼(CALS)", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do" },
+      { name: "LH 공법심의(한국토지주택공사)", url: "https://ebid.lh.or.kr/" },
+      { name: "SH 공법심의(서울주택도시공사)", url: "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/list.do" },
       { name: "한국수자원공사(전자조달)", url: "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml" },
       { name: "한국수자원공사(WIS)", url: "https://www.kwater.or.kr/wis/wq/index.do?w2xPath=/wis/ui/index.xml" },
+      { name: "한국농어촌공사(KRC)", url: "https://www.ekr.or.kr/Kkrpub/index.krc" },
       { name: "한국도로공사(전자조달)", url: "https://ebid.ex.co.kr/default.do" },
       { name: "한국도로공사(도공마켓)", url: "https://market.ex.co.kr:5004/websquare/websquare.jsp?w2xPath=/w2/index.xml&lChk=Y&uId=20" },
       { name: "경기도청 고시공고", url: "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1" },
@@ -148,113 +168,4 @@
       { name: "과천시청", url: "https://www.gccity.go.kr/portal/saeol/gosi/list.do?mId=0301040000" },
       { name: "광주시청", url: "https://www.gjcity.go.kr/portal/saeol/gosi/list.do?mId=0202010000" },
       { name: "구리시청", url: "https://www.guri.go.kr/www/selectGosiNttList.do?key=387&searchGosiSe=01%2C04%2C06&searchDeptNm=&searchCnd=ALL&searchKrwd=" },
-      { name: "군포시청", url: "https://www.gunpo.go.kr/www/selectEminwonNoticeList.do?notAncmtSeCd=01&key=3907&searchCnd=all&searchKrwd=" },
-      { name: "김포시청", url: "https://www.gimpo.go.kr/portal/ntfcPblancList.do?key=1004&cate_cd=1&searchCnd=40900000000" },
-      { name: "남양주시청", url: "https://www.nyj.go.kr/www/selectEminwonWebList.do?key=2492" },
-      { name: "동두천시청", url: "https://www.ddc.go.kr/ddc/selectGosiList.do?key=340&not_ancmt_se_code=04&searchCnd=SJ&searchKrwd=" },
-      { name: "부천시청", url: "https://bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148002003001" },
-      { name: "수원시청", url: "https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do" },
-      { name: "시흥시청", url: "https://www.siheung.go.kr/main/saeol/gosi/list.do?mId=0401040100" },
-      { name: "오산시청", url: "https://www.osan.go.kr/portal/saeol/gosi/list.do?mId=0302010000" },
-      { name: "의왕시청", url: "https://www.uiwang.go.kr/UWKORINFO0701" },
-      { name: "용인시청", url: "https://www.yongin.go.kr/home/yiNw/yiNwStable/yiNwStable02/yiNwStable02_01.jsp" },
-      { name: "안성시청", url: "https://www.anseong.go.kr/portal/saeol/gosiList.do?mId=0501040000" },
-      { name: "안양시청", url: "https://www.anyang.go.kr/main/emwsWebList.do?key=4101&searchCnd=SJ&searchKrwd=" },
-      { name: "의정부시청", url: "https://www.ui4u.go.kr/portal/saeol/gosiList.do?seCode=01&mId=0301040000" },
-      { name: "안산시청", url: "https://www.ansan.go.kr/www/common/bbs/selectPageListBbs.do?key=271&bbs_code=WWW13&currentPage=1" },
-      { name: "양주시청", url: "https://www.yangju.go.kr/www/contents.do?key=211" },
-      { name: "여주시청", url: "https://www.yeoju.go.kr/www/selectEminwonList.do?pageUnit=10&key=413&searchCnd=B_Subject&searchKrwd=" },
-      { name: "성남시청", url: "https://www.seongnam.go.kr/notice/publicNotice.do?menuIdx=1000499" },
-      { name: "파주시청", url: "https://www.paju.go.kr/user/board/BD_board.list.do?bbsCd=1022&q_ctgCd=4063" },
-      { name: "포천시청", url: "https://www.pocheon.go.kr/www/selectEminwonList.do?key=12563&notAncmtSeCode=01&searchCnd=notAncmtSj&searchKrwd=" },
-      { name: "평택시청", url: "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosiList.do?seCode=01&mId=0401020000" },
-      { name: "하남시청", url: "https://www.hanam.go.kr/www/selectGosiList.do?key=171&not_ancmt_se_code=01%2C04&searchCnd=SJ&searchKrwd=" },
-      { name: "화성시청", url: "https://www.hscity.go.kr/www/link/BD_notice.do" },
-      { name: "한국도로교통협회(KODIPA)", url: "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02" }
-    ];
-
-    const TRADE_TERMS = ["방음벽", "방음판", "방음터널", "방음시설", "방음", "PC기초", "개폐식"];
-    const SIMUI_TERMS = ["공법심의", "특정공법", "공법선정", "심의공고", "심의대상", "심의 대상", "공법 심의", "공법 선정"];
-    const EXCLUDE_TERMS = ["기술설명서", "홍보", "신기술목록", "신기술현황", "보호망", "차광망", "흙막이", "비점처리", "유수지", "화재감지"];
-
-    function renderSites() {
-      const grid = document.getElementById('site-grid');
-      grid.innerHTML = SITES.map(s => `
-        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-dasco-500 hover:bg-dasco-50/60 transition text-xs font-medium text-slate-700 hover:text-dasco-700 truncate">
-          ${s.name} →
-        </a>
-      `).join('');
-    }
-
-    function isValidSimui(item) {
-      const text = `${item.title || ''} ${(item.keywords || []).join(' ')}`;
-      if (EXCLUDE_TERMS.some(ex => text.includes(ex))) return false;
-      return SIMUI_TERMS.some(s => text.includes(s)) && TRADE_TERMS.some(t => text.includes(t));
-    }
-
-    function renderResult(notices) {
-      const validList = (Array.isArray(notices) ? notices : []).filter(isValidSimui);
-      const resultEl = document.getElementById('simui-result');
-      const badgeEl = document.getElementById('badge-count');
-      const dotEl = document.getElementById('status-dot');
-
-      badgeEl.textContent = `${validList.length}건`;
-
-      if (!validList.length) {
-        badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700';
-        dotEl.className = 'w-3 h-3 rounded-full bg-slate-300';
-        resultEl.innerHTML = `
-          <div class="p-10 text-center space-y-1">
-            <p class="text-base font-bold text-slate-700">해당건이 없습니다.</p>
-            <p class="text-xs text-slate-400">현재 감시 중인 게시판에 우리 공종 관련 공법심의 공고가 올라오지 않았습니다.</p>
-          </div>
-        `;
-        return;
-      }
-
-      badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-600 text-white';
-      dotEl.className = 'w-3 h-3 rounded-full bg-rose-500 animate-pulse';
-
-      resultEl.innerHTML = validList.map(item => {
-        const kws = Array.isArray(item.keywords) ? item.keywords : [];
-        return `
-          <div class="px-6 py-4 hover:bg-dasco-50/40 transition flex items-center justify-between gap-4">
-            <div class="min-w-0 space-y-1">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded font-bold bg-rose-600 text-white">공법심의 감지</span>
-                <span class="font-bold text-slate-800">${item.agency || '기관 미상'}</span>
-                ${item.detected_at ? `<span class="text-slate-400">${item.detected_at}</span>` : ''}
-                ${kws.map(k => `<span class="px-1.5 py-0.5 rounded bg-dasco-50 text-dasco-700 font-semibold">#${k}</span>`).join('')}
-              </div>
-              <p class="text-sm font-bold text-slate-900 truncate">${item.title || ''}</p>
-            </div>
-            <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-bold hover:bg-dasco-700 transition">
-              바로가기 →
-            </a>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function loadDashboardData() {
-      try {
-        const res = await fetch('./dashboard_data.json?t=' + Date.now());
-        if (!res.ok) {
-          renderResult([]);
-          return;
-        }
-        const data = await res.json();
-        if (data.last_updated) {
-          document.getElementById('last-updated').textContent = `최근 확인: ${data.last_updated}`;
-        }
-        renderResult(data.matched_notices || []);
-      } catch (e) {
-        renderResult([]);
-      }
-    }
-
-    renderSites();
-    loadDashboardData();
-  </script>
-</body>
-</html>
+      { name: "군포시청", url: "
