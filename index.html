@@ -28,9 +28,6 @@
   </script>
   <style>
     body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; color: #0f172a; }
-    .tab-active { background-color: #004c99; color: #ffffff; box-shadow: 0 4px 12px rgba(0, 76, 153, 0.2); }
-    .tab-inactive { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
-    .tab-inactive:hover { background-color: #eff6ff; color: #004c99; border-color: #bfdbfe; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -45,16 +42,16 @@
         <div>
           <div class="flex items-center gap-2">
             <span class="font-bold text-base sm:text-lg text-dasco-700">DASCO 다스코(주)</span>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의 대시보드</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의 · 기술 대시보드</span>
           </div>
-          <p class="text-xs text-slate-500 hidden sm:block">방음벽 · 방음판 · 방음터널 · 지주/골조 · PC기초 · 개폐식 · 방재</p>
+          <p class="text-xs text-slate-500 hidden sm:block">감시 공종: 방음벽 · 방음판 · 방음터널 · 지주/골조 · PC기초 · 개폐식 · 방재</p>
         </div>
       </div>
 
       <div class="flex items-center gap-3">
         <div class="text-right">
-          <div class="text-[11px] text-slate-400">매일 08:00 / 15:00 자동 수집</div>
-          <div id="last-updated" class="text-xs font-semibold text-dasco-600">최근 업데이트: 확인 중</div>
+          <div class="text-[11px] text-slate-400">매일 08:00 / 15:00 자동 점검</div>
+          <div id="last-updated" class="text-xs font-semibold text-dasco-600">최근 확인: 대기 중</div>
         </div>
         <button onclick="loadDashboardData()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-dasco-50 text-dasco-600 hover:bg-dasco-100 transition">
           새로고침
@@ -63,107 +60,85 @@
     </div>
   </header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
 
-    <!-- 탭 메뉴 -->
-    <nav class="flex flex-wrap gap-2">
-      <button id="btn-tab-1" onclick="switchTab(1)" class="tab-active px-4 py-2.5 rounded-xl text-sm font-bold transition">
-        1. 공법심의·매칭 현황
-      </button>
-      <button id="btn-tab-2" onclick="switchTab(2)" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition">
-        2. 기술·특허 업데이트
-      </button>
-      <button id="btn-tab-3" onclick="switchTab(3)" class="tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition">
-        3. AI 특허 방향성 제안
-      </button>
-    </nav>
-
-    <!-- 1번 탭 -->
-    <section id="page-1" class="space-y-6">
-
-      <!-- [상단] 공법심의 공고 선정 건 (공종매칭) -->
-      <div class="bg-white rounded-2xl border-2 border-dasco-100 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 bg-dasco-50/60 border-b border-dasco-100 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-dasco-600"></span>
-            <h2 class="text-base sm:text-lg font-extrabold text-dasco-700">공법심의 공고 선정 건 (공종매칭)</h2>
-          </div>
-          <span id="badge-top-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-dasco-600 text-white">0건</span>
-        </div>
-
-        <div id="top-matched-list" class="divide-y divide-slate-100">
-          <div class="p-8 text-center text-sm font-medium text-slate-500">해당건이 없습니다.</div>
-        </div>
-      </div>
-
-      <!-- [하단] 새로 업데이트 되는 공법심의 목록 -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+    <!-- [1순위 메인 구역] 공법심의 공고 선정 건 (공종매칭) -->
+    <section class="bg-white rounded-2xl border-2 border-dasco-100 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-dasco-50 to-white border-b border-dasco-100 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
           <div>
-            <h2 class="text-base font-bold text-slate-900">새로 업데이트 되는 공법심의 목록</h2>
-            <p class="text-xs text-slate-500 mt-0.5">수집된 공법심의·공고 항목을 간략히 정리했습니다.</p>
+            <h1 class="text-base sm:text-lg font-extrabold text-dasco-700">공법심의 공고 선정 건 (공종매칭)</h1>
+            <p class="text-xs text-slate-500">발주처·지자체에 우리 공종 관련 공법심의 공고가 올라왔는지 자동으로 분류합니다.</p>
           </div>
-          <span id="badge-recent-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">0건</span>
         </div>
-
-        <div id="recent-review-list" class="divide-y divide-slate-100">
-          <div class="p-8 text-center text-sm font-medium text-slate-400">해당건이 없습니다.</div>
-        </div>
+        <span id="badge-count" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700">0건</span>
       </div>
 
-      <!-- 38개 기관 접이식 바로가기 -->
-      <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm">
-        <summary class="px-6 py-4 cursor-pointer text-xs sm:text-sm font-bold text-slate-700 hover:text-dasco-600 flex items-center justify-between">
-          <span>모니터링 대상 38개 기관 게시판 바로가기</span>
-          <span class="text-xs font-medium text-slate-400">펼치기 / 접기</span>
-        </summary>
-        <div id="site-grid" class="px-6 pb-6 pt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
-      </details>
-
+      <div id="simui-result" class="divide-y divide-slate-100">
+        <div class="p-10 text-center text-sm font-semibold text-slate-500">해당건이 없습니다.</div>
+      </div>
     </section>
 
-    <!-- 2번 탭 -->
-    <section id="page-2" class="hidden">
+    <!-- [2순위 보조 구역] 기술·특허 동향 및 AI 특허 방향성 제안 (하단 분리 배치) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 좌측 카드: 기술·특허 업데이트 -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-        <div>
-          <h2 class="text-base font-bold text-slate-900">방음·방재 분야 주요 기술 동향</h2>
-          <p class="text-xs text-slate-500 mt-0.5">개폐식 방음판, 방음터널 방재, PC기초 및 소음 저감 기술 요약입니다.</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-dasco-50 text-dasco-600">방음터널 방재</span>
-            <h3 class="text-sm font-bold text-slate-900 mt-2">화재·연기 감지 연동 자동 개폐식 방음판</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">터널 내 이상 온도·연기 감지 시 개폐식 패널을 열어 배연 경로를 확보하고 피난 환경을 지원하는 구조입니다.</p>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold text-dasco-600 bg-dasco-50 px-2 py-0.5 rounded">R&D 참고</span>
+            <h2 class="text-base font-bold text-slate-900 mt-1">방음·방재 주요 기술 동향</h2>
           </div>
-          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-dasco-50 text-dasco-600">방음벽 PC기초</span>
-            <h3 class="text-sm font-bold text-slate-900 mt-2">프리캐스트(PC) 기초 및 지주 체결 고도화</h3>
-            <p class="text-xs text-slate-600 mt-1 leading-relaxed">현장 시공 시간을 줄이고 기초·지주 접합부의 시공 오차와 구조적 안정성을 높이는 조립식 방향입니다.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <h3 class="text-xs font-bold text-dasco-700">화재·연기 감지 연동 자동 개폐식 방음판</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">방음터널 내 이상 온도·연기 감지 시 개폐식 패널을 개방해 배연 경로를 확보하는 방재 연계 구조입니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <h3 class="text-xs font-bold text-dasco-700">프리캐스트(PC) 기초 및 지주 체결 고도화</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">현장 시공 기간 단축과 기초·지주 접합부 정밀도 및 구조 안정성을 높이는 조립식 방향입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 카드: AI 특허 방향성 제안 -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">특허 기획</span>
+            <h2 class="text-base font-bold text-slate-900 mt-1">AI 특허 방향성 제안</h2>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-dasco-50/50 border border-dasco-100">
+            <h3 class="text-xs font-bold text-dasco-700">개폐식 방음판 + 방음터널 지주(골조) 연동 모듈</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">방음터널 지주·골조와 개폐 구동부, 방재 감지 신호를 일체화해 유지보수성과 비상 개방 신뢰도를 함께 높이는 구조입니다.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <h3 class="text-xs font-bold text-slate-800">저주파 교통소음 저감형 복합 흡·차음 방음판</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">도심 간선도로·고속도로 구간의 저주파 대역 소음 감쇠 효율과 내풍압 성능을 동시에 개선하는 패널 단면 설계입니다.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3번 탭 -->
-    <section id="page-3" class="hidden">
-      <div class="bg-white rounded-2xl border border-dasco-100 shadow-sm p-6 space-y-4">
-        <div>
-          <span class="text-xs font-bold text-dasco-600 bg-dasco-50 px-2.5 py-1 rounded-md">신규 특허 아이디어 방향</span>
-          <h2 class="text-base font-bold text-slate-900 mt-2">기존 기술 조합 기반 특허 출원 아이디어</h2>
-        </div>
-        <div class="p-4 rounded-xl bg-dasco-50/50 border border-dasco-100 space-y-2">
-          <h3 class="text-sm font-extrabold text-dasco-700">개폐식 방음판 + 방음터널 지주(골조) 연동 모듈</h3>
-          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-            방음터널 지주·골조 구조와 개폐식 방음판의 개방 메커니즘, 방재 센서 신호를 하나로 묶어 유지보수성과 비상 대응력을 함께 높이는 특허 콘셉트입니다.
-          </p>
-        </div>
-      </div>
-    </section>
+    <!-- [3순위 하단 구역] 모니터링 대상 발주처·지자체 바로가기 -->
+    <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+      <summary class="px-6 py-4 cursor-pointer text-xs sm:text-sm font-bold text-slate-700 hover:text-dasco-600 flex items-center justify-between">
+        <span>감시 대상 발주처·지자체 게시판 바로가기</span>
+        <span class="text-xs font-medium text-slate-400">펼치기 / 접기</span>
+      </summary>
+      <div id="site-grid" class="px-6 pb-6 pt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+    </details>
 
   </main>
 
   <script>
     const SITES = [
+      { name: "CALS 공법심의 현황", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do" },
       { name: "한국수자원공사(전자조달)", url: "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml" },
       { name: "한국수자원공사(WIS)", url: "https://www.kwater.or.kr/wis/wq/index.do?w2xPath=/wis/ui/index.xml" },
       { name: "한국도로공사(전자조달)", url: "https://ebid.ex.co.kr/default.do" },
@@ -195,23 +170,12 @@
       { name: "평택시청", url: "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosiList.do?seCode=01&mId=0401020000" },
       { name: "하남시청", url: "https://www.hanam.go.kr/www/selectGosiList.do?key=171&not_ancmt_se_code=01%2C04&searchCnd=SJ&searchKrwd=" },
       { name: "화성시청", url: "https://www.hscity.go.kr/www/link/BD_notice.do" },
-      { name: "건설사업정보시스템(CALS)", url: "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do" },
-      { name: "국토교통과학기술진흥원(KAIA)", url: "https://www.kaia.re.kr/portal/newtec/comparelist.do?menuNo=200076" },
-      { name: "기술마켓(SOC)", url: "https://www.techmarket.kr/techList.do" },
-      { name: "LH 동반성장(신기술목록)", url: "https://partner.lh.or.kr/technology/tech_list.asp" },
-      { name: "LH 동반성장(신기술현황)", url: "https://partner.lh.or.kr/technology/state01.asp" },
-      { name: "LH 동반성장(홍보검색)", url: "https://partner.lh.or.kr/promote/search.asp" },
       { name: "한국도로교통협회(KODIPA)", url: "http://www.kodipa.or.kr/HyAdmin/list.php?bbs_id=bo02" }
     ];
 
-    const CORE_TRADE_TERMS = [
-      "방음벽", "방음판", "방음터널", "방음시설", "방음",
-      "PC기초", "개폐식", "지주", "골조", "방재", "배연", "흡음", "차음"
-    ];
-
-    const SELECTION_REVIEW_TERMS = [
-      "공법", "심의", "선정", "공고", "고시", "입찰", "제안", "기술평가"
-    ];
+    const TRADE_TERMS = ["방음벽", "방음판", "방음터널", "방음시설", "방음", "PC기초", "개폐식"];
+    const SIMUI_TERMS = ["공법심의", "특정공법", "공법선정", "심의공고", "심의대상", "심의 대상", "공법 심의", "공법 선정"];
+    const EXCLUDE_TERMS = ["기술설명서", "홍보", "신기술목록", "신기술현황", "보호망", "차광망", "흙막이", "비점처리", "유수지", "화재감지"];
 
     function renderSites() {
       const grid = document.getElementById('site-grid');
@@ -222,88 +186,70 @@
       `).join('');
     }
 
-    function hasTradeMatch(item) {
-      const kws = Array.isArray(item.keywords) ? item.keywords : [];
-      const text = `${item.title || ''} ${kws.join(' ')}`;
-      return CORE_TRADE_TERMS.some(term => text.includes(term));
-    }
-
-    function isSelectionOrReview(item) {
-      if (item.is_review_or_notice === true) return true;
+    function isValidSimui(item) {
       const text = `${item.title || ''} ${(item.keywords || []).join(' ')}`;
-      return SELECTION_REVIEW_TERMS.some(term => text.includes(term));
+      if (EXCLUDE_TERMS.some(ex => text.includes(ex))) return false;
+      return SIMUI_TERMS.some(s => text.includes(s)) && TRADE_TERMS.some(t => text.includes(t));
     }
 
-    function renderRow(item, highlightTop = false) {
-      const kws = Array.isArray(item.keywords) ? item.keywords : [];
-      return `
-        <div class="px-6 py-4 hover:bg-slate-50/80 transition flex items-center justify-between gap-4">
-          <div class="min-w-0 space-y-1">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              ${highlightTop ? `<span class="px-2 py-0.5 rounded font-bold bg-dasco-600 text-white">공종매칭</span>` : `<span class="px-2 py-0.5 rounded font-semibold bg-dasco-50 text-dasco-600 border border-dasco-100">공법심의</span>`}
-              <span class="font-bold text-slate-800">${item.agency || '기관 미상'}</span>
-              ${item.detected_at ? `<span class="text-slate-400">${item.detected_at}</span>` : ''}
-              ${kws.slice(0, 3).map(k => `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">#${k}</span>`).join('')}
-            </div>
-            <p class="text-sm font-bold text-slate-900 truncate">${item.title || ''}</p>
+    function renderResult(notices) {
+      const validList = (Array.isArray(notices) ? notices : []).filter(isValidSimui);
+      const resultEl = document.getElementById('simui-result');
+      const badgeEl = document.getElementById('badge-count');
+      const dotEl = document.getElementById('status-dot');
+
+      badgeEl.textContent = `${validList.length}건`;
+
+      if (!validList.length) {
+        badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-700';
+        dotEl.className = 'w-3 h-3 rounded-full bg-slate-300';
+        resultEl.innerHTML = `
+          <div class="p-10 text-center space-y-1">
+            <p class="text-base font-bold text-slate-700">해당건이 없습니다.</p>
+            <p class="text-xs text-slate-400">현재 감시 중인 게시판에 우리 공종 관련 공법심의 공고가 올라오지 않았습니다.</p>
           </div>
-          <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3.5 py-2 rounded-lg ${highlightTop ? 'bg-dasco-600 text-white hover:bg-dasco-700' : 'bg-white text-dasco-600 border border-dasco-200 hover:bg-dasco-50'} text-xs font-bold transition">
-            바로가기 →
-          </a>
-        </div>
-      `;
-    }
-
-    function renderSections(notices) {
-      const list = Array.isArray(notices) ? notices : [];
-
-      // 상단: 공법심의 공고 선정 건 (공종매칭)
-      const topMatched = list.filter(item => hasTradeMatch(item) && isSelectionOrReview(item));
-      const topEl = document.getElementById('top-matched-list');
-      document.getElementById('badge-top-count').textContent = `${topMatched.length}건`;
-
-      if (!topMatched.length) {
-        topEl.innerHTML = `<div class="p-8 text-center text-sm font-semibold text-slate-500">해당건이 없습니다.</div>`;
-      } else {
-        topEl.innerHTML = topMatched.map(item => renderRow(item, true)).join('');
+        `;
+        return;
       }
 
-      // 하단: 새로 업데이트 되는 공법심의 목록
-      const recentReviews = list.filter(item => isSelectionOrReview(item));
-      const recentEl = document.getElementById('recent-review-list');
-      document.getElementById('badge-recent-count').textContent = `${recentReviews.length}건`;
+      badgeEl.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-600 text-white';
+      dotEl.className = 'w-3 h-3 rounded-full bg-rose-500 animate-pulse';
 
-      if (!recentReviews.length) {
-        recentEl.innerHTML = `<div class="p-8 text-center text-sm font-medium text-slate-400">해당건이 없습니다.</div>`;
-      } else {
-        recentEl.innerHTML = recentReviews.map(item => renderRow(item, false)).join('');
-      }
-    }
-
-    function switchTab(num) {
-      [1, 2, 3].forEach(i => {
-        document.getElementById(`page-${i}`).classList.toggle('hidden', i !== num);
-        const btn = document.getElementById(`btn-tab-${i}`);
-        btn.className = i === num
-          ? 'tab-active px-4 py-2.5 rounded-xl text-sm font-bold transition'
-          : 'tab-inactive px-4 py-2.5 rounded-xl text-sm font-bold transition';
-      });
+      resultEl.innerHTML = validList.map(item => {
+        const kws = Array.isArray(item.keywords) ? item.keywords : [];
+        return `
+          <div class="px-6 py-4 hover:bg-dasco-50/40 transition flex items-center justify-between gap-4">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded font-bold bg-rose-600 text-white">공법심의 감지</span>
+                <span class="font-bold text-slate-800">${item.agency || '기관 미상'}</span>
+                ${item.detected_at ? `<span class="text-slate-400">${item.detected_at}</span>` : ''}
+                ${kws.map(k => `<span class="px-1.5 py-0.5 rounded bg-dasco-50 text-dasco-700 font-semibold">#${k}</span>`).join('')}
+              </div>
+              <p class="text-sm font-bold text-slate-900 truncate">${item.title || ''}</p>
+            </div>
+            <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-lg bg-dasco-600 text-white text-xs font-bold hover:bg-dasco-700 transition">
+              바로가기 →
+            </a>
+          </div>
+        `;
+      }).join('');
     }
 
     async function loadDashboardData() {
       try {
         const res = await fetch('./dashboard_data.json?t=' + Date.now());
         if (!res.ok) {
-          renderSections([]);
+          renderResult([]);
           return;
         }
         const data = await res.json();
         if (data.last_updated) {
-          document.getElementById('last-updated').textContent = `최근 업데이트: ${data.last_updated}`;
+          document.getElementById('last-updated').textContent = `최근 확인: ${data.last_updated}`;
         }
-        renderSections(data.matched_notices || []);
+        renderResult(data.matched_notices || []);
       } catch (e) {
-        renderSections([]);
+        renderResult([]);
       }
     }
 
