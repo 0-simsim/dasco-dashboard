@@ -1,229 +1,36 @@
-{
-  "last_updated": "2026-12-13 09:56:51",
-  "matched_count": 3,
-  "matched_notices": [
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "재난 발생 시 배연 및 환기를 위한 방음터널용 공압식 자동 개폐 시스템 기술(AOS공법)",
-      "keywords": [
-        "방음터널"
-      ],
-      "is_review_or_notice": true,
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-13 09:56"
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "title": "방음시설을 지지하는 저중심 변단면 PSC 거더 공법 (NB-Girder)",
-      "keywords": [
-        "방음시설"
-      ],
-      "is_review_or_notice": true,
-      "url": "https://partner.lh.or.kr/technology/tech_list.asp",
-      "detected_at": "2026-12-13 09:56"
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "title": "명칭 : 양면 유지보수형 투명방음판(방음패널장치 및 방음패널장치의 방음판 교체방법) 공종 : 토목 / 부대공 / 방음시설 업체명 : (주)태건 기술구분 : 특허기술·공법 등재일 : 2026.09.22",
-      "keywords": [
-        "방음판",
-        "방음시설"
-      ],
-      "is_review_or_notice": true,
-      "url": "https://partner.lh.or.kr/promote/search.asp",
-      "detected_at": "2026-12-13 09:56"
-    }
-  ],
-  "site_status": [
-    {
-      "agency": "한국수자원공사(전자조달)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "한국수자원공사(WIS)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "한국도로공사(전자조달)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "한국도로공사(도공마켓)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "경기도청 고시공고",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "고양시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "과천시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "광주시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "구리시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "군포시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "김포시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "남양주시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "동두천시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "부천시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "수원시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "시흥시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "오산시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "의왕시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "용인시청",
-      "status": "직접확인필요",
-      "matched": false
-    },
-    {
-      "agency": "안성시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "안양시청",
-      "status": "직접확인필요",
-      "matched": false
-    },
-    {
-      "agency": "의정부시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "안산시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "양주시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "여주시청",
-      "status": "직접확인필요",
-      "matched": false
-    },
-    {
-      "agency": "성남시청",
-      "status": "직접확인필요",
-      "matched": false
-    },
-    {
-      "agency": "파주시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "포천시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "평택시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "하남시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "화성시청",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "건설사업정보시스템(CALS)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "국토교통과학기술진흥원(KAIA)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "기술마켓(SOC)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "LH 동반성장(신기술목록)",
-      "status": "정상",
-      "matched": true
-    },
-    {
-      "agency": "LH 동반성장(신기술현황)",
-      "status": "정상",
-      "matched": false
-    },
-    {
-      "agency": "LH 동반성장(홍보검색)",
-      "status": "정상",
-      "matched": true
-    },
-    {
-      "agency": "한국도로교통협회(KODIPA)",
-      "status": "정상",
-      "matched": false
-    }
-  ]
-}
+name: DASCO Tech & Bid Monitoring
+
+on:
+  schedule:
+    - cron: "0 23 * * *"  # KST 08:00
+    - cron: "0 6 * * *"   # KST 15:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 urllib3
+
+      - name: Run monitor script
+        run: python dasco_monitor.py
+
+      - name: Commit dashboard_data.json
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add dashboard_data.json
+          git diff --staged --quiet || git commit -m "Update dashboard_data.json"
+          git push
