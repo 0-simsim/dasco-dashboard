@@ -7,25 +7,21 @@ import urllib3
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-# 1. 다스코(주) 우리 공종 키워드
 TRADE_KEYWORDS = [
     "방음벽", "방음판", "방음터널", "방음시설", "방음",
     "PC기초", "개폐식방음판", "개폐식"
 ]
 
-# 2. 공법심의 직접 키워드
 SIMUI_KEYWORDS = [
     "공법심의", "특정공법", "공법선정", "심의공고", "심의대상", "심의 대상", "공법 심의", "공법 선정"
 ]
 
-# 3. 제외 키워드
 EXCLUDE_KEYWORDS = [
     "기술설명서", "홍보", "신기술목록", "신기술현황", "보호망", "차광망",
     "흙막이", "비점처리", "유수지", "가로등", "보안등", "상수도", "하수도",
     "맨홀", "교량점검", "화재감지", "채용", "인사발령", "개인정보", "로그인", "회원가입"
 ]
 
-# 주요 6대 기관 (각 기관별 최신 공법심의 3~4건 미리보기용)
 MAJOR_6_AGENCIES = [
     {
         "id": "cals",
@@ -65,16 +61,13 @@ MAJOR_6_AGENCIES = [
     }
 ]
 
-# 전체 감시 대상 게시판 (상단 공종매칭 공법심의 탐지용)
 TARGET_SITES = [
     {"name": "건설신기술·특허플랫폼(CALS)", "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"},
     {"name": "LH 공법심의(한국토지주택공사)", "url": "https://ebid.lh.or.kr/"},
     {"name": "SH 공법심의(서울주택도시공사)", "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/list.do"},
     {"name": "한국수자원공사(전자조달)", "url": "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml"},
-    {"name": "한국수자원공사(WIS)", "url": "https://www.kwater.or.kr/wis/wq/index.do?w2xPath=/wis/ui/index.xml"},
     {"name": "한국농어촌공사(KRC)", "url": "https://www.ekr.or.kr/Kkrpub/index.krc"},
     {"name": "한국도로공사(전자조달)", "url": "https://ebid.ex.co.kr/default.do"},
-    {"name": "한국도로공사(도공마켓)", "url": "https://market.ex.co.kr:5004/websquare/websquare.jsp?w2xPath=/w2/index.xml&lChk=Y&uId=20"},
     {"name": "경기도청 고시공고", "url": "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547#page=1"},
     {"name": "고양시청", "url": "https://www.goyang.go.kr/www/link/BD_notice.do"},
     {"name": "과천시청", "url": "https://www.gccity.go.kr/portal/saeol/gosi/list.do?mId=0301040000"},
@@ -109,6 +102,14 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 
+def fetch_soup(url):
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=7, verify=False)
+        resp.encoding = resp.apparent_encoding
+        return BeautifulSoup(resp.text, "html.parser")
+    except Exception:
+        return None
+
 def check_simui_and_trade(text):
     if any(ex in text for ex in EXCLUDE_KEYWORDS):
         return None
@@ -123,11 +124,8 @@ def crawl_major_previews():
     previews = []
     for agency in MAJOR_6_AGENCIES:
         items = []
-        try:
-            resp = requests.get(agency["url"], headers=HEADERS, timeout=15, verify=False)
-            resp.encoding = resp.apparent_encoding
-            soup = BeautifulSoup(resp.text, "html.parser")
-
+        soup = fetch_soup(agency["url"])
+        if soup:
             for tag in soup.find_all(["a", "td"]):
                 text = " ".join(tag.get_text().split())
                 if len(text) < 10 or len(text) > 120:
@@ -135,7 +133,6 @@ def crawl_major_previews():
                 if any(ex in text for ex in EXCLUDE_KEYWORDS):
                     continue
 
-                # 공법심의 전용 필터 또는 공고성 제목 추출
                 if agency["filter_simui"]:
                     if not any(sk in text for sk in SIMUI_KEYWORDS):
                         continue
@@ -150,8 +147,6 @@ def crawl_major_previews():
                     })
                 if len(items) >= 4:
                     break
-        except Exception:
-            pass
 
         previews.append({
             "id": agency["id"],
@@ -159,17 +154,14 @@ def crawl_major_previews():
             "url": agency["url"],
             "items": items[:4]
         })
-        time.sleep(0.4)
+        time.sleep(0.1)
     return previews
 
 def crawl_sites():
     matched_simui = []
     for site in TARGET_SITES:
-        try:
-            resp = requests.get(site["url"], headers=HEADERS, timeout=15, verify=False)
-            resp.encoding = resp.apparent_encoding
-            soup = BeautifulSoup(resp.text, "html.parser")
-
+        soup = fetch_soup(site["url"])
+        if soup:
             for tag in soup.find_all(["a", "td", "span"]):
                 text = " ".join(tag.get_text().split())
                 if len(text) < 8 or len(text) > 160:
@@ -184,9 +176,7 @@ def crawl_sites():
                         "url": site["url"],
                         "detected_at": datetime.now().strftime("%Y-%m-%d %H:%M")
                     })
-        except Exception:
-            pass
-        time.sleep(0.4)
+        time.sleep(0.1)
     return matched_simui
 
 if __name__ == "__main__":
