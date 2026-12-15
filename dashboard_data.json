@@ -1,36 +1,52 @@
-name: DASCO Tech & Bid Monitoring
-
-on:
-  schedule:
-    - cron: "0 23 * * *"  # KST 08:00
-    - cron: "0 6 * * *"   # KST 15:00
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  monitor:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4 urllib3
-
-      - name: Run monitor script
-        run: python dasco_monitor.py
-
-      - name: Commit dashboard_data.json
-        run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add dashboard_data.json
-          git diff --staged --quiet || git commit -m "Update dashboard_data.json"
-          git push
+{
+  "last_updated": "2026-12-15 00:32:49",
+  "matched_count": 0,
+  "matched_notices": [],
+  "major_previews": [
+    {
+      "id": "cals",
+      "name": "건설신기술·특허플랫폼 (CALS)",
+      "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do",
+      "items": [
+        {
+          "title": "건설 신기술ㆍ특허 플랫폼",
+          "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"
+        },
+        {
+          "title": "인증구분 건설신기술 건설신기술 특허등록 특허등록 실용신안등록 실용신안등록 디자인등록 디자인등록 교통신기술 교통신기술",
+          "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"
+        }
+      ]
+    },
+    {
+      "id": "lh",
+      "name": "LH 공법심의 (한국토지주택공사)",
+      "url": "https://ebid.lh.or.kr/",
+      "items": []
+    },
+    {
+      "id": "sh",
+      "name": "SH 공법심의 (서울주택도시공사)",
+      "url": "https://www.i-sh.co.kr/main/lay2/program/S1T294C295/www/brd/m_241/list.do",
+      "items": []
+    },
+    {
+      "id": "kwater",
+      "name": "한국수자원공사 (K-water)",
+      "url": "https://ebid.kwater.or.kr/wq/index.do?w2xPath=/ui/index.xml",
+      "items": []
+    },
+    {
+      "id": "krc",
+      "name": "한국농어촌공사 (KRC)",
+      "url": "https://www.ekr.or.kr/Kkrpub/index.krc",
+      "items": []
+    },
+    {
+      "id": "ex",
+      "name": "한국도로공사 (EX)",
+      "url": "https://ebid.ex.co.kr/default.do",
+      "items": []
+    }
+  ]
+}
