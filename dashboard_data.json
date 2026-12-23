@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22 13:32:27",
+  "last_updated": "2026-12-23 03:12:09",
   "matched_count": 0,
   "matched_notices": [],
   "major_previews": [
@@ -7,7 +7,16 @@
       "id": "cals",
       "name": "건설신기술·특허플랫폼 (CALS)",
       "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do",
-      "items": []
+      "items": [
+        {
+          "title": "건설 신기술ㆍ특허 플랫폼",
+          "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"
+        },
+        {
+          "title": "인증구분 건설신기술 건설신기술 특허등록 특허등록 실용신안등록 실용신안등록 디자인등록 디자인등록 교통신기술 교통신기술",
+          "url": "https://www.calspia.go.kr/portal/cnpp/viewCnppRgsTnSts.do"
+        }
+      ]
     },
     {
       "id": "lh",
